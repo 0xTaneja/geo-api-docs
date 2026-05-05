@@ -1,0 +1,30 @@
+---
+id: big-int
+title: BigInt
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A signed eight-byte integer. The upper big integer values are greater than the
+max value for a JavaScript number. Therefore all big integers will be output as
+strings and not numbers.
+
+
+```graphql
+scalar BigInt
+```
+
+
+### Member Of
+
+[`BigIntFilter`](/reference/types/inputs/big-int-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`EditVersion`](/reference/types/objects/edit-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`editVersionByBlockNumberAndSequence`](/reference/operations/queries/edit-version-by-block-number-and-sequence.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`EditVersionCondition`](/reference/types/inputs/edit-version-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`Proposal`](/reference/types/objects/proposal.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalAction`](/reference/types/objects/proposal-action.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalActionCondition`](/reference/types/inputs/proposal-action-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalCondition`](/reference/types/inputs/proposal-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`RelationVersion`](/reference/types/objects/relation-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`RelationVersionCondition`](/reference/types/inputs/relation-version-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueCondition`](/reference/types/inputs/value-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ValueVersion`](/reference/types/objects/value-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueVersionCondition`](/reference/types/inputs/value-version-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`Vote`](/reference/types/objects/vote.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`VoteCondition`](/reference/types/inputs/vote-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`VotesCount`](/reference/types/objects/votes-count.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`VotesCountCondition`](/reference/types/inputs/votes-count-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

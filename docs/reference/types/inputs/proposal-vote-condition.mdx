@@ -1,0 +1,64 @@
+---
+id: proposal-vote-condition
+title: ProposalVoteCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `ProposalVote` object types. All fields are
+tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input ProposalVoteCondition {
+  proposalId: UUID
+  voterId: UUID
+  spaceId: UUID
+  vote: VoteOption
+  createdAt: String
+  createdAtBlock: String
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalVoteCondition.<b>proposalId</b></code>](#proposal-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-id\} 
+Checks for equality with the object’s `proposalId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalVoteCondition.<b>voterId</b></code>](#voter-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#voter-id\} 
+Checks for equality with the object’s `voterId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalVoteCondition.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+Checks for equality with the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalVoteCondition.<b>vote</b></code>](#vote)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VoteOption</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#vote\} 
+Checks for equality with the object’s `vote` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalVoteCondition.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-at\} 
+Checks for equality with the object’s `createdAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalVoteCondition.<b>createdAtBlock</b></code>](#created-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-at-block\} 
+Checks for equality with the object’s `createdAtBlock` field.
+
+
+
+
+### Member Of
+
+[`proposalVotes`](/reference/operations/queries/proposal-votes.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalVotesConnection`](/reference/operations/queries/proposal-votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

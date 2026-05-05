@@ -1,0 +1,53 @@
+---
+id: space-scores-connection
+title: SpaceScoresConnection
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A connection to a list of `SpaceScore` values.
+
+
+```graphql
+type SpaceScoresConnection {
+  nodes: [SpaceScore!]!
+  edges: [SpaceScoresEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresConnection.<b>nodes</b></code>](#nodes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[SpaceScore!]!</b></code>](/reference/types/objects/space-score.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#nodes\} 
+A list of `SpaceScore` objects.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresConnection.<b>edges</b></code>](#edges)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[SpaceScoresEdge!]!</b></code>](/reference/types/objects/space-scores-edge.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#edges\} 
+A list of edges which contains the `SpaceScore` and cursor to aid in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresConnection.<b>pageInfo</b></code>](#page-info)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>PageInfo!</b></code>](/reference/types/objects/page-info.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#page-info\} 
+Information to aid in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresConnection.<b>totalCount</b></code>](#total-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int!</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#total-count\} 
+The count of &#x002A;all&#x002A; `SpaceScore` you could get from the connection.
+
+
+
+
+### Returned By
+
+[`spaceScoresConnection`](/reference/operations/queries/space-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

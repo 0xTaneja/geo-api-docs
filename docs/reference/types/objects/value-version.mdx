@@ -1,0 +1,183 @@
+---
+id: value-version
+title: ValueVersion
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Historical snapshot of one value as it existed in a specific edit. Used for time-travel queries and version history.
+
+
+```graphql
+type ValueVersion implements Node {
+  nodeId: ID!
+  id: UUID!
+  entityId: UUID!
+  propertyId: UUID!
+  spaceId: UUID!
+  validFromKey: BigInt!
+  validToKey: BigInt
+  language: LanguageTag
+  unit: String
+  text: String
+  boolean: Boolean
+  decimal: BigFloat
+  time: TimeString
+  point: GeoPoint
+  integer: BigInt
+  float: Float
+  bytes: Bytes
+  date: DateString
+  datetime: DateTimeString
+  schedule: JSON
+  embedding: JSON
+  timeUtc: Time
+  datetimeUtc: Datetime
+  contextRootId: UUID
+  contextEdgeTypeId: UUID
+  rect: GeoRect
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#entity-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>propertyId</b></code>](#property-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#property-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>validFromKey</b></code>](#valid-from-key)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#valid-from-key\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>validToKey</b></code>](#valid-to-key)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#valid-to-key\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>language</b></code>](#language)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>LanguageTag</b></code>](/reference/types/scalars/language-tag.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#language\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>unit</b></code>](#unit)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#unit\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>text</b></code>](#text)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#text\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>boolean</b></code>](#boolean)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#boolean\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>decimal</b></code>](#decimal)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigFloat</b></code>](/reference/types/scalars/big-float.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#decimal\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>time</b></code>](#time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>TimeString</b></code>](/reference/types/scalars/time-string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#time\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>point</b></code>](#point)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>GeoPoint</b></code>](/reference/types/scalars/geo-point.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#point\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>integer</b></code>](#integer)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#integer\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>float</b></code>](#float)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Float</b></code>](/reference/types/scalars/float.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#float\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>bytes</b></code>](#bytes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Bytes</b></code>](/reference/types/scalars/bytes.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#bytes\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>date</b></code>](#date)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DateString</b></code>](/reference/types/scalars/date-string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#date\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>datetime</b></code>](#datetime)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DateTimeString</b></code>](/reference/types/scalars/date-time-string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#datetime\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>schedule</b></code>](#schedule)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>JSON</b></code>](/reference/types/scalars/json.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#schedule\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>embedding</b></code>](#embedding)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>JSON</b></code>](/reference/types/scalars/json.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#embedding\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>timeUtc</b></code>](#time-utc)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Time</b></code>](/reference/types/scalars/time.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#time-utc\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>datetimeUtc</b></code>](#datetime-utc)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#datetime-utc\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>contextRootId</b></code>](#context-root-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#context-root-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>contextEdgeTypeId</b></code>](#context-edge-type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#context-edge-type-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersion.<b>rect</b></code>](#rect)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>GeoRect</b></code>](/reference/types/scalars/geo-rect.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#rect\} 
+
+
+
+
+
+### Interfaces
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Node</b></code>](/reference/types/interfaces/node.mdx) <Badge class="badge badge--secondary " text="interface"/> 
+An object with a globally unique `ID`.
+
+
+
+
+### Returned By
+
+[`valueVersion`](/reference/operations/queries/value-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`valueVersionByNodeId`](/reference/operations/queries/value-version-by-node-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`valueVersions`](/reference/operations/queries/value-versions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`ValueVersionsConnection`](/reference/types/objects/value-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueVersionsEdge`](/reference/types/objects/value-versions-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Read an Entity's Edit History](/cookbook/edit-history)
+
+:::

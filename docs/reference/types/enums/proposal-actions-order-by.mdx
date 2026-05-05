@@ -1,0 +1,158 @@
+---
+id: proposal-actions-order-by
+title: ProposalActionsOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `ProposalAction`.
+
+
+```graphql
+enum ProposalActionsOrderBy {
+  NATURAL
+  ID_ASC
+  ID_DESC
+  PROPOSAL_ID_ASC
+  PROPOSAL_ID_DESC
+  ACTION_TYPE_ASC
+  ACTION_TYPE_DESC
+  TARGET_ID_ASC
+  TARGET_ID_DESC
+  CONTENT_URI_ASC
+  CONTENT_URI_DESC
+  METADATA_ASC
+  METADATA_DESC
+  CONTENT_ID_ASC
+  CONTENT_ID_DESC
+  QUORUM_ASC
+  QUORUM_DESC
+  FAST_THRESHOLD_ASC
+  FAST_THRESHOLD_DESC
+  SLOW_THRESHOLD_ASC
+  SLOW_THRESHOLD_DESC
+  DURATION_ASC
+  DURATION_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>ID&#x005F;ASC</b></code>](#id-asc) \{#id-asc\} 
+Order results by id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>ID&#x005F;DESC</b></code>](#id-desc) \{#id-desc\} 
+Order results by id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>PROPOSAL&#x005F;ID&#x005F;ASC</b></code>](#proposal-id-asc) \{#proposal-id-asc\} 
+Order results by proposal id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>PROPOSAL&#x005F;ID&#x005F;DESC</b></code>](#proposal-id-desc) \{#proposal-id-desc\} 
+Order results by proposal id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>ACTION&#x005F;TYPE&#x005F;ASC</b></code>](#action-type-asc) \{#action-type-asc\} 
+Order results by action type ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>ACTION&#x005F;TYPE&#x005F;DESC</b></code>](#action-type-desc) \{#action-type-desc\} 
+Order results by action type descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>TARGET&#x005F;ID&#x005F;ASC</b></code>](#target-id-asc) \{#target-id-asc\} 
+Order results by target id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>TARGET&#x005F;ID&#x005F;DESC</b></code>](#target-id-desc) \{#target-id-desc\} 
+Order results by target id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>CONTENT&#x005F;URI&#x005F;ASC</b></code>](#content-uri-asc) \{#content-uri-asc\} 
+Order results by content uri ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>CONTENT&#x005F;URI&#x005F;DESC</b></code>](#content-uri-desc) \{#content-uri-desc\} 
+Order results by content uri descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>METADATA&#x005F;ASC</b></code>](#metadata-asc) \{#metadata-asc\} 
+Order results by metadata ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>METADATA&#x005F;DESC</b></code>](#metadata-desc) \{#metadata-desc\} 
+Order results by metadata descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>CONTENT&#x005F;ID&#x005F;ASC</b></code>](#content-id-asc) \{#content-id-asc\} 
+Order results by content id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>CONTENT&#x005F;ID&#x005F;DESC</b></code>](#content-id-desc) \{#content-id-desc\} 
+Order results by content id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>QUORUM&#x005F;ASC</b></code>](#quorum-asc) \{#quorum-asc\} 
+Order results by quorum ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>QUORUM&#x005F;DESC</b></code>](#quorum-desc) \{#quorum-desc\} 
+Order results by quorum descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>FAST&#x005F;THRESHOLD&#x005F;ASC</b></code>](#fast-threshold-asc) \{#fast-threshold-asc\} 
+Order results by fast threshold ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>FAST&#x005F;THRESHOLD&#x005F;DESC</b></code>](#fast-threshold-desc) \{#fast-threshold-desc\} 
+Order results by fast threshold descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>SLOW&#x005F;THRESHOLD&#x005F;ASC</b></code>](#slow-threshold-asc) \{#slow-threshold-asc\} 
+Order results by slow threshold ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>SLOW&#x005F;THRESHOLD&#x005F;DESC</b></code>](#slow-threshold-desc) \{#slow-threshold-desc\} 
+Order results by slow threshold descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>DURATION&#x005F;ASC</b></code>](#duration-asc) \{#duration-asc\} 
+Order results by duration ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>DURATION&#x005F;DESC</b></code>](#duration-desc) \{#duration-desc\} 
+Order results by duration descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`proposalActions`](/reference/operations/queries/proposal-actions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalActionsConnection`](/reference/operations/queries/proposal-actions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

@@ -1,0 +1,44 @@
+---
+id: edit-version-by-block-number-and-sequence
+title: editVersionByBlockNumberAndSequence
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Look up a specific edit version by its on-chain block and sequence — useful for cross-referencing chain events to indexed state.
+
+
+```graphql
+editVersionByBlockNumberAndSequence(
+  blockNumber: BigInt!
+  sequence: BigInt!
+): EditVersion
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>editVersionByBlockNumberAndSequence.<b>blockNumber</b></code>](#block-number)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#block-number\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>editVersionByBlockNumberAndSequence.<b>sequence</b></code>](#sequence)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#sequence\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>EditVersion</b></code>](/reference/types/objects/edit-version.mdx) <Badge class="badge badge--secondary " text="object"/> 
+One published edit. Each EditVersion captures a set of operations (createEntity / updateEntity / createRelation / deleteRelation / etc.) applied atomically. The graph's current state is the sum of all applied EditVersions.

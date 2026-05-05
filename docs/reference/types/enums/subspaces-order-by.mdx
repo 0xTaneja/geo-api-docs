@@ -1,0 +1,68 @@
+---
+id: subspaces-order-by
+title: SubspacesOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `Subspace`.
+
+
+```graphql
+enum SubspacesOrderBy {
+  NATURAL
+  PARENT_SPACE_ID_ASC
+  PARENT_SPACE_ID_DESC
+  CHILD_SPACE_ID_ASC
+  CHILD_SPACE_ID_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspacesOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspacesOrderBy.<b>PARENT&#x005F;SPACE&#x005F;ID&#x005F;ASC</b></code>](#parent-space-id-asc) \{#parent-space-id-asc\} 
+Order results by parent space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspacesOrderBy.<b>PARENT&#x005F;SPACE&#x005F;ID&#x005F;DESC</b></code>](#parent-space-id-desc) \{#parent-space-id-desc\} 
+Order results by parent space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspacesOrderBy.<b>CHILD&#x005F;SPACE&#x005F;ID&#x005F;ASC</b></code>](#child-space-id-asc) \{#child-space-id-asc\} 
+Order results by child space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspacesOrderBy.<b>CHILD&#x005F;SPACE&#x005F;ID&#x005F;DESC</b></code>](#child-space-id-desc) \{#child-space-id-desc\} 
+Order results by child space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspacesOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspacesOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`subspaces`](/reference/operations/queries/subspaces.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`subspacesConnection`](/reference/operations/queries/subspaces-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

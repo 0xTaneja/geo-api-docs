@@ -1,0 +1,93 @@
+---
+id: property-info-filter
+title: PropertyInfoFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `PropertyInfo` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input PropertyInfoFilter {
+  id: UUIDFilter
+  name: StringFilter
+  description: StringFilter
+  dataTypeId: UUIDFilter
+  dataTypeName: StringFilter
+  renderableTypeId: UUIDFilter
+  renderableTypeName: StringFilter
+  format: StringFilter
+  isType: BooleanFilter
+  and: [PropertyInfoFilter!]
+  or: [PropertyInfoFilter!]
+  not: PropertyInfoFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#id\} 
+Filter by the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#name\} 
+Filter by the object’s `name` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>description</b></code>](#description)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#description\} 
+Filter by the object’s `description` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>dataTypeId</b></code>](#data-type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#data-type-id\} 
+Filter by the object’s `dataTypeId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>dataTypeName</b></code>](#data-type-name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#data-type-name\} 
+Filter by the object’s `dataTypeName` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>renderableTypeId</b></code>](#renderable-type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#renderable-type-id\} 
+Filter by the object’s `renderableTypeId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>renderableTypeName</b></code>](#renderable-type-name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#renderable-type-name\} 
+Filter by the object’s `renderableTypeName` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>format</b></code>](#format)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#format\} 
+Filter by the object’s `format` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>isType</b></code>](#is-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BooleanFilter</b></code>](/reference/types/inputs/boolean-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#is-type\} 
+Filter by the object’s `isType` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[PropertyInfoFilter!]</b></code>](/reference/types/inputs/property-info-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[PropertyInfoFilter!]</b></code>](/reference/types/inputs/property-info-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfoFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>PropertyInfoFilter</b></code>](/reference/types/inputs/property-info-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`properties`](/reference/operations/queries/properties.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`propertiesConnection`](/reference/operations/queries/properties-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`PropertyInfoFilter`](/reference/types/inputs/property-info-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

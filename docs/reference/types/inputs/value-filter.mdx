@@ -1,0 +1,163 @@
+---
+id: value-filter
+title: ValueFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `Value` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input ValueFilter {
+  id: StringFilter
+  propertyId: UUIDFilter
+  entityId: UUIDFilter
+  spaceId: UUIDFilter
+  text: StringFilter
+  language: StringFilter
+  unit: StringFilter
+  boolean: BooleanFilter
+  decimal: BigFloatFilter
+  point: StringFilter
+  time: StringFilter
+  integer: BigIntFilter
+  float: FloatFilter
+  date: StringFilter
+  datetime: StringFilter
+  schedule: JSONFilter
+  embedding: JSONFilter
+  timeUtc: TimeFilter
+  datetimeUtc: DatetimeFilter
+  rect: StringFilter
+  propertyEntity: EntityFilter
+  entity: EntityFilter
+  space: SpaceFilter
+  and: [ValueFilter!]
+  or: [ValueFilter!]
+  not: ValueFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#id\} 
+Filter by the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>propertyId</b></code>](#property-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#property-id\} 
+Filter by the object’s `propertyId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-id\} 
+Filter by the object’s `entityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-id\} 
+Filter by the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>text</b></code>](#text)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#text\} 
+Filter by the object’s `text` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>language</b></code>](#language)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#language\} 
+Filter by the object’s `language` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>unit</b></code>](#unit)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#unit\} 
+Filter by the object’s `unit` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>boolean</b></code>](#boolean)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BooleanFilter</b></code>](/reference/types/inputs/boolean-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#boolean\} 
+Filter by the object’s `boolean` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>decimal</b></code>](#decimal)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigFloatFilter</b></code>](/reference/types/inputs/big-float-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#decimal\} 
+Filter by the object’s `decimal` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>point</b></code>](#point)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#point\} 
+Filter by the object’s `point` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>time</b></code>](#time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#time\} 
+Filter by the object’s `time` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>integer</b></code>](#integer)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#integer\} 
+Filter by the object’s `integer` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>float</b></code>](#float)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>FloatFilter</b></code>](/reference/types/inputs/float-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#float\} 
+Filter by the object’s `float` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>date</b></code>](#date)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#date\} 
+Filter by the object’s `date` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>datetime</b></code>](#datetime)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#datetime\} 
+Filter by the object’s `datetime` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>schedule</b></code>](#schedule)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>JSONFilter</b></code>](/reference/types/inputs/jsonfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#schedule\} 
+Filter by the object’s `schedule` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>embedding</b></code>](#embedding)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>JSONFilter</b></code>](/reference/types/inputs/jsonfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#embedding\} 
+Filter by the object’s `embedding` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>timeUtc</b></code>](#time-utc)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>TimeFilter</b></code>](/reference/types/inputs/time-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#time-utc\} 
+Filter by the object’s `timeUtc` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>datetimeUtc</b></code>](#datetime-utc)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DatetimeFilter</b></code>](/reference/types/inputs/datetime-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#datetime-utc\} 
+Filter by the object’s `datetimeUtc` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>rect</b></code>](#rect)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#rect\} 
+Filter by the object’s `rect` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>propertyEntity</b></code>](#property-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#property-entity\} 
+Filter by the object’s `propertyEntity` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>entity</b></code>](#entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity\} 
+Filter by the object’s `entity` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>space</b></code>](#space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space\} 
+Filter by the object’s `space` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ValueFilter!]</b></code>](/reference/types/inputs/value-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ValueFilter!]</b></code>](/reference/types/inputs/value-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValueFilter</b></code>](/reference/types/inputs/value-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`EntityToManyValueFilter`](/reference/types/inputs/entity-to-many-value-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SpaceToManyValueFilter`](/reference/types/inputs/space-to-many-value-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ValueFilter`](/reference/types/inputs/value-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`values`](/reference/operations/queries/values.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`valuesConnection`](/reference/operations/queries/values-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

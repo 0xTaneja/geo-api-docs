@@ -1,0 +1,78 @@
+---
+id: space-scores-order-by
+title: SpaceScoresOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `SpaceScore`.
+
+
+```graphql
+enum SpaceScoresOrderBy {
+  NATURAL
+  SPACE_ID_ASC
+  SPACE_ID_DESC
+  SCORE_ASC
+  SCORE_DESC
+  UPDATED_AT_ASC
+  UPDATED_AT_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresOrderBy.<b>SPACE&#x005F;ID&#x005F;ASC</b></code>](#space-id-asc) \{#space-id-asc\} 
+Order results by space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresOrderBy.<b>SPACE&#x005F;ID&#x005F;DESC</b></code>](#space-id-desc) \{#space-id-desc\} 
+Order results by space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresOrderBy.<b>SCORE&#x005F;ASC</b></code>](#score-asc) \{#score-asc\} 
+Order results by score ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresOrderBy.<b>SCORE&#x005F;DESC</b></code>](#score-desc) \{#score-desc\} 
+Order results by score descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresOrderBy.<b>UPDATED&#x005F;AT&#x005F;ASC</b></code>](#updated-at-asc) \{#updated-at-asc\} 
+Order results by updated at ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresOrderBy.<b>UPDATED&#x005F;AT&#x005F;DESC</b></code>](#updated-at-desc) \{#updated-at-desc\} 
+Order results by updated at descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`spaceScores`](/reference/operations/queries/space-scores.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`spaceScoresConnection`](/reference/operations/queries/space-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

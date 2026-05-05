@@ -1,0 +1,116 @@
+{
+  "_comment": "Maps generated reference pages → cookbook recipes that use them. Keys are paths relative to docs/reference/. The script scripts/inject-see-also.mjs appends a 'See also' admonition to each listed file.",
+
+  "operations/queries/entity.mdx": [
+    { "title": "Inspect an Entity", "path": "/cookbook/inspect-an-entity", "note": "full single-entity read with values + relations" }
+  ],
+  "operations/queries/entities.mdx": [
+    { "title": "List Entities of a Type in a Space", "path": "/cookbook/list-entities-of-type" },
+    { "title": "Filter Entities by Relation", "path": "/cookbook/filter-by-relation" },
+    { "title": "Bulk Lookup by Name List", "path": "/cookbook/bulk-name-lookup", "note": "`name: in: [...]` — many names → many IDs in one round-trip" },
+    { "title": "Search Scoped to a Single Space", "path": "/cookbook/scoped-search" }
+  ],
+  "operations/queries/entities-connection.mdx": [
+    { "title": "Paginate Large Result Sets", "path": "/cookbook/paginate", "note": "this is the connection variant — use for cursor pagination" },
+    { "title": "List Entities of a Type in a Space", "path": "/cookbook/list-entities-of-type" },
+    { "title": "Deduplicate Before Ingestion", "path": "/cookbook/dedup-before-ingest", "note": "paginate every existing entity to build a name → id map" }
+  ],
+  "operations/queries/search.mdx": [
+    { "title": "Find Entities by Name", "path": "/cookbook/find-by-name", "note": "uses search for fuzzy matching" }
+  ],
+  "operations/queries/space.mdx": [
+    { "title": "Query a Space's Metadata", "path": "/cookbook/query-space-metadata" },
+    { "title": "Page + Blocks of a Space", "path": "/cookbook/page-and-blocks", "note": "render the space's homepage" }
+  ],
+  "operations/queries/proposals.mdx": [
+    { "title": "DAO Governance: Members, Editors, Proposals", "path": "/cookbook/dao-governance" }
+  ],
+  "operations/queries/members.mdx": [
+    { "title": "DAO Governance: Members, Editors, Proposals", "path": "/cookbook/dao-governance" }
+  ],
+  "operations/queries/editors.mdx": [
+    { "title": "DAO Governance: Members, Editors, Proposals", "path": "/cookbook/dao-governance" }
+  ],
+  "operations/queries/spaces.mdx": [
+    { "title": "Query a Space's Metadata", "path": "/cookbook/query-space-metadata" }
+  ],
+  "operations/queries/spaces-connection.mdx": [
+    { "title": "Query a Space's Metadata", "path": "/cookbook/query-space-metadata" },
+    { "title": "Paginate Large Result Sets", "path": "/cookbook/paginate" }
+  ],
+  "operations/queries/property.mdx": [
+    { "title": "Look Up a Property or Type Entity", "path": "/cookbook/lookup-property-or-type" }
+  ],
+  "operations/queries/type.mdx": [
+    { "title": "Look Up a Property or Type Entity", "path": "/cookbook/lookup-property-or-type" }
+  ],
+  "operations/queries/relation.mdx": [
+    { "title": "Traverse Relations (Outbound + Backlinks)", "path": "/cookbook/traverse-relations" }
+  ],
+
+  "types/objects/entity.mdx": [
+    { "title": "Inspect an Entity", "path": "/cookbook/inspect-an-entity" },
+    { "title": "List Entities of a Type in a Space", "path": "/cookbook/list-entities-of-type" },
+    { "title": "Find Entities by Name", "path": "/cookbook/find-by-name" },
+    { "title": "Multi-Hop Traversal", "path": "/cookbook/multi-hop-traversal", "note": "walk multiple edges in one query" },
+    { "title": "Get All Properties of a Type", "path": "/cookbook/type-properties", "note": "schema discovery via the Type entity's Properties relation" }
+  ],
+  "types/objects/space.mdx": [
+    { "title": "Query a Space's Metadata", "path": "/cookbook/query-space-metadata" },
+    { "title": "Page + Blocks of a Space", "path": "/cookbook/page-and-blocks" },
+    { "title": "DAO Governance: Members, Editors, Proposals", "path": "/cookbook/dao-governance" }
+  ],
+  "types/objects/proposal.mdx": [
+    { "title": "DAO Governance: Members, Editors, Proposals", "path": "/cookbook/dao-governance" }
+  ],
+  "types/objects/relation.mdx": [
+    { "title": "Traverse Relations (Outbound + Backlinks)", "path": "/cookbook/traverse-relations" },
+    { "title": "Filter Entities by Relation", "path": "/cookbook/filter-by-relation" },
+    { "title": "Multi-Hop Traversal", "path": "/cookbook/multi-hop-traversal" }
+  ],
+  "types/objects/value.mdx": [
+    { "title": "Inspect an Entity", "path": "/cookbook/inspect-an-entity", "note": "shows reading typed values via the entity → values connection" },
+    { "title": "All Value Types — GRC-20 Reference", "path": "/cookbook/value-types", "note": "every typed scalar field with examples" }
+  ],
+  "types/objects/value-version.mdx": [
+    { "title": "Read an Entity's Edit History", "path": "/cookbook/edit-history" }
+  ],
+  "types/objects/relation-version.mdx": [
+    { "title": "Read an Entity's Edit History", "path": "/cookbook/edit-history" }
+  ],
+  "types/objects/edit-version.mdx": [
+    { "title": "Read an Entity's Edit History", "path": "/cookbook/edit-history" }
+  ],
+  "operations/queries/edit-versions.mdx": [
+    { "title": "Read an Entity's Edit History", "path": "/cookbook/edit-history" }
+  ],
+  "operations/queries/value-versions.mdx": [
+    { "title": "Read an Entity's Edit History", "path": "/cookbook/edit-history" }
+  ],
+  "operations/queries/relation-versions.mdx": [
+    { "title": "Read an Entity's Edit History", "path": "/cookbook/edit-history" }
+  ],
+  "types/objects/property-info.mdx": [
+    { "title": "Look Up a Property or Type Entity", "path": "/cookbook/lookup-property-or-type" }
+  ],
+  "types/inputs/entity-filter.mdx": [
+    { "title": "Filter Entities by Relation", "path": "/cookbook/filter-by-relation" },
+    { "title": "Find Entities by Name", "path": "/cookbook/find-by-name", "note": "uses the name filter" },
+    { "title": "Search Scoped to a Single Space", "path": "/cookbook/scoped-search", "note": "`name` + `spaceIds` combined filter" },
+    { "title": "Bulk Lookup by Name List", "path": "/cookbook/bulk-name-lookup", "note": "the `in` operator on `StringFilter`" }
+  ],
+  "types/inputs/relation-filter.mdx": [
+    { "title": "Traverse Relations (Outbound + Backlinks)", "path": "/cookbook/traverse-relations" }
+  ],
+  "types/inputs/string-filter.mdx": [
+    { "title": "Find Entities by Name", "path": "/cookbook/find-by-name", "note": "operators like is/like/includesInsensitive shown in context" },
+    { "title": "Bulk Lookup by Name List", "path": "/cookbook/bulk-name-lookup", "note": "the 'in' operator" }
+  ],
+
+  "types/enums/space-types.mdx": [
+    { "title": "Query a Space's Metadata", "path": "/cookbook/query-space-metadata" }
+  ],
+  "types/enums/entities-order-by.mdx": [
+    { "title": "Paginate Large Result Sets", "path": "/cookbook/paginate", "note": "OrderBy is essential for stable pagination" }
+  ]
+}

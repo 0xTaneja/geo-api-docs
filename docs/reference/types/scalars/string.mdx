@@ -1,0 +1,28 @@
+---
+id: string
+title: String
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+The `String` scalar type represents textual data, represented as UTF-8 character sequences. The String type is most often used by GraphQL to represent free-form human-readable text.
+
+
+```graphql
+scalar String
+```
+
+
+### Member Of
+
+[`deprecated`](/reference/types/directives/deprecated.mdx)  <Badge class="badge badge--secondary badge--relation" text="directive"/><Bullet />[`EditVersion`](/reference/types/objects/edit-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`EditVersionCondition`](/reference/types/inputs/edit-version-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`entitiesOrderedByProperty`](/reference/operations/queries/entities-ordered-by-property.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`entitiesOrderedByPropertyConnection`](/reference/operations/queries/entities-ordered-by-property-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`Entity`](/reference/types/objects/entity.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`EntityCondition`](/reference/types/inputs/entity-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`JSONFilter`](/reference/types/inputs/jsonfilter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`meta`](/reference/operations/queries/meta.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`Meta`](/reference/types/objects/meta.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`MetaCondition`](/reference/types/inputs/meta-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`PropertyInfo`](/reference/types/objects/property-info.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Proposal`](/reference/types/objects/proposal.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalAction`](/reference/types/objects/proposal-action.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalActionCondition`](/reference/types/inputs/proposal-action-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalCondition`](/reference/types/inputs/proposal-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalVote`](/reference/types/objects/proposal-vote.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalVoteCondition`](/reference/types/inputs/proposal-vote-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`Relation`](/reference/types/objects/relation.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`RelationCondition`](/reference/types/inputs/relation-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`RelationVersion`](/reference/types/objects/relation-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`RelationVersionCondition`](/reference/types/inputs/relation-version-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`search`](/reference/operations/queries/search.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`searchConnection`](/reference/operations/queries/search-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`Space`](/reference/types/objects/space.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`SpaceCondition`](/reference/types/inputs/space-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`specifiedBy`](/reference/types/directives/specified-by.mdx)  <Badge class="badge badge--secondary badge--relation" text="directive"/><Bullet />[`StringFilter`](/reference/types/inputs/string-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`value`](/reference/operations/queries/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueCondition`](/reference/types/inputs/value-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ValueVersion`](/reference/types/objects/value-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueVersionCondition`](/reference/types/inputs/value-version-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

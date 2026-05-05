@@ -1,0 +1,29 @@
+---
+id: datetime
+title: Datetime
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A point in time as described by the [ISO
+8601](https://en.wikipedia.org/wiki/ISO&#x005F;8601) standard. May or may not include a timezone.
+
+
+```graphql
+scalar Datetime
+```
+
+
+### Member Of
+
+[`DatetimeFilter`](/reference/types/inputs/datetime-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`EditVersion`](/reference/types/objects/edit-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`EditVersionCondition`](/reference/types/inputs/edit-version-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`GlobalScore`](/reference/types/objects/global-score.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`GlobalScoreCondition`](/reference/types/inputs/global-score-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`LocalScore`](/reference/types/objects/local-score.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`LocalScoreCondition`](/reference/types/inputs/local-score-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalTallyQueue`](/reference/types/objects/proposal-tally-queue.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalTallyQueueCondition`](/reference/types/inputs/proposal-tally-queue-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SpaceScore`](/reference/types/objects/space-score.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`SpaceScoreCondition`](/reference/types/inputs/space-score-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`UserVote`](/reference/types/objects/user-vote.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`UserVoteCondition`](/reference/types/inputs/user-vote-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueCondition`](/reference/types/inputs/value-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ValueVersion`](/reference/types/objects/value-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueVersionCondition`](/reference/types/inputs/value-version-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`Vote`](/reference/types/objects/vote.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`VoteCondition`](/reference/types/inputs/vote-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

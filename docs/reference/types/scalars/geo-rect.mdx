@@ -1,0 +1,28 @@
+---
+id: geo-rect
+title: GeoRect
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+WGS84 axis-aligned bounding box. Format: "min&#x005F;lat,min&#x005F;lon,max&#x005F;lat,max&#x005F;lon" (southwest corner, then northeast corner). Coordinates follow same bounds as GeoPoint.
+
+
+```graphql
+scalar GeoRect
+```
+
+
+### Member Of
+
+[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueVersion`](/reference/types/objects/value-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

@@ -1,0 +1,68 @@
+---
+id: proposal-tally-queues-order-by
+title: ProposalTallyQueuesOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `ProposalTallyQueue`.
+
+
+```graphql
+enum ProposalTallyQueuesOrderBy {
+  NATURAL
+  PROPOSAL_ID_ASC
+  PROPOSAL_ID_DESC
+  QUEUED_AT_ASC
+  QUEUED_AT_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueuesOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueuesOrderBy.<b>PROPOSAL&#x005F;ID&#x005F;ASC</b></code>](#proposal-id-asc) \{#proposal-id-asc\} 
+Order results by proposal id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueuesOrderBy.<b>PROPOSAL&#x005F;ID&#x005F;DESC</b></code>](#proposal-id-desc) \{#proposal-id-desc\} 
+Order results by proposal id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueuesOrderBy.<b>QUEUED&#x005F;AT&#x005F;ASC</b></code>](#queued-at-asc) \{#queued-at-asc\} 
+Order results by queued at ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueuesOrderBy.<b>QUEUED&#x005F;AT&#x005F;DESC</b></code>](#queued-at-desc) \{#queued-at-desc\} 
+Order results by queued at descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueuesOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueuesOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`proposalTallyQueues`](/reference/operations/queries/proposal-tally-queues.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalTallyQueuesConnection`](/reference/operations/queries/proposal-tally-queues-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

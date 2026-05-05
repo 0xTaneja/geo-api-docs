@@ -1,0 +1,28 @@
+---
+id: date-time-string
+title: DateTimeString
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Date and time with optional timezone. Format: ISO 8601 (e.g., "2024-01-15T14:30:00" or "2024-01-15T14:30:00+05:30"). Preserves original timezone offset.
+
+
+```graphql
+scalar DateTimeString
+```
+
+
+### Member Of
+
+[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueVersion`](/reference/types/objects/value-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

@@ -1,0 +1,158 @@
+---
+id: proposal-filter
+title: ProposalFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `Proposal` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input ProposalFilter {
+  id: UUIDFilter
+  spaceId: UUIDFilter
+  proposedBy: UUIDFilter
+  votingMode: VotingModeFilter
+  startTime: BigIntFilter
+  endTime: BigIntFilter
+  quorum: BigIntFilter
+  threshold: BigIntFilter
+  executedAt: BigIntFilter
+  createdAt: StringFilter
+  createdAtBlock: StringFilter
+  name: StringFilter
+  yesCount: BigIntFilter
+  noCount: BigIntFilter
+  abstainCount: BigIntFilter
+  proposalActionsConnection: ProposalToManyProposalActionFilter
+  proposalActionsConnectionExist: Boolean
+  proposalVotesConnection: ProposalToManyProposalVoteFilter
+  proposalVotesConnectionExist: Boolean
+  proposalTallyQueue: ProposalTallyQueueFilter
+  proposalTallyQueueExists: Boolean
+  space: SpaceFilter
+  and: [ProposalFilter!]
+  or: [ProposalFilter!]
+  not: ProposalFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#id\} 
+Filter by the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-id\} 
+Filter by the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>proposedBy</b></code>](#proposed-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposed-by\} 
+Filter by the object’s `proposedBy` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>votingMode</b></code>](#voting-mode)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VotingModeFilter</b></code>](/reference/types/inputs/voting-mode-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#voting-mode\} 
+Filter by the object’s `votingMode` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>startTime</b></code>](#start-time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#start-time\} 
+Filter by the object’s `startTime` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>endTime</b></code>](#end-time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#end-time\} 
+Filter by the object’s `endTime` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>quorum</b></code>](#quorum)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#quorum\} 
+Filter by the object’s `quorum` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>threshold</b></code>](#threshold)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#threshold\} 
+Filter by the object’s `threshold` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>executedAt</b></code>](#executed-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#executed-at\} 
+Filter by the object’s `executedAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#created-at\} 
+Filter by the object’s `createdAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>createdAtBlock</b></code>](#created-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#created-at-block\} 
+Filter by the object’s `createdAtBlock` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#name\} 
+Filter by the object’s `name` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>yesCount</b></code>](#yes-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#yes-count\} 
+Filter by the object’s `yesCount` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>noCount</b></code>](#no-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#no-count\} 
+Filter by the object’s `noCount` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>abstainCount</b></code>](#abstain-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#abstain-count\} 
+Filter by the object’s `abstainCount` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>proposalActionsConnection</b></code>](#proposal-actions-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalToManyProposalActionFilter</b></code>](/reference/types/inputs/proposal-to-many-proposal-action-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-actions-connection\} 
+Filter by the object’s `proposalActionsConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>proposalActionsConnectionExist</b></code>](#proposal-actions-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-actions-connection-exist\} 
+Some related `proposalActionsConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>proposalVotesConnection</b></code>](#proposal-votes-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalToManyProposalVoteFilter</b></code>](/reference/types/inputs/proposal-to-many-proposal-vote-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-votes-connection\} 
+Filter by the object’s `proposalVotesConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>proposalVotesConnectionExist</b></code>](#proposal-votes-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-votes-connection-exist\} 
+Some related `proposalVotesConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>proposalTallyQueue</b></code>](#proposal-tally-queue)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalTallyQueueFilter</b></code>](/reference/types/inputs/proposal-tally-queue-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-tally-queue\} 
+Filter by the object’s `proposalTallyQueue` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>proposalTallyQueueExists</b></code>](#proposal-tally-queue-exists)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-tally-queue-exists\} 
+A related `proposalTallyQueue` exists.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>space</b></code>](#space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space\} 
+Filter by the object’s `space` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalFilter!]</b></code>](/reference/types/inputs/proposal-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalFilter!]</b></code>](/reference/types/inputs/proposal-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalFilter</b></code>](/reference/types/inputs/proposal-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`ProposalActionFilter`](/reference/types/inputs/proposal-action-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalFilter`](/reference/types/inputs/proposal-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`proposals`](/reference/operations/queries/proposals.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalsConnection`](/reference/operations/queries/proposals-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`ProposalTallyQueueFilter`](/reference/types/inputs/proposal-tally-queue-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalVoteFilter`](/reference/types/inputs/proposal-vote-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SpaceToManyProposalFilter`](/reference/types/inputs/space-to-many-proposal-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

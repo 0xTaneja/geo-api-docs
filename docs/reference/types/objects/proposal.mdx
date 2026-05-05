@@ -1,0 +1,342 @@
+---
+id: proposal
+title: Proposal
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A governance object in a DAO space carrying an edit awaiting member approval. Proposals progress through propose → vote → tally → execute.
+
+
+```graphql
+type Proposal implements Node {
+  nodeId: ID!
+  id: UUID!
+  spaceId: UUID!
+  proposedBy: UUID!
+  votingMode: VotingMode!
+  startTime: BigInt!
+  endTime: BigInt!
+  quorum: BigInt!
+  threshold: BigInt!
+  executedAt: BigInt
+  createdAt: String!
+  createdAtBlock: String!
+  name: String
+  yesCount: BigInt!
+  noCount: BigInt!
+  abstainCount: BigInt!
+  space: Space
+  proposalActionsConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [ProposalActionsOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: ProposalActionCondition
+    filter: ProposalActionFilter
+  ): ProposalActionsConnection!
+  proposalActions(
+    first: Int
+    offset: Int
+    orderBy: [ProposalActionsOrderBy!]
+    condition: ProposalActionCondition
+    filter: ProposalActionFilter
+  ): [ProposalAction!]!
+  proposalVotesConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [ProposalVotesOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: ProposalVoteCondition
+    filter: ProposalVoteFilter
+  ): ProposalVotesConnection!
+  proposalVotes(
+    first: Int
+    offset: Int
+    orderBy: [ProposalVotesOrderBy!]
+    condition: ProposalVoteCondition
+    filter: ProposalVoteFilter
+  ): [ProposalVote!]!
+  proposalTallyQueue: ProposalTallyQueue
+  proposalTallyQueuesConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [ProposalTallyQueuesOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: ProposalTallyQueueCondition
+    filter: ProposalTallyQueueFilter
+  ): ProposalTallyQueuesConnection! @deprecated
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>proposedBy</b></code>](#proposed-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#proposed-by\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>votingMode</b></code>](#voting-mode)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VotingMode!</b></code>](/reference/types/enums/voting-mode.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="enum"/> \{#voting-mode\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>startTime</b></code>](#start-time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#start-time\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>endTime</b></code>](#end-time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#end-time\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>quorum</b></code>](#quorum)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#quorum\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>threshold</b></code>](#threshold)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#threshold\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>executedAt</b></code>](#executed-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#executed-at\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String!</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#created-at\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>createdAtBlock</b></code>](#created-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String!</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#created-at-block\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#name\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>yesCount</b></code>](#yes-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#yes-count\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>noCount</b></code>](#no-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#no-count\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>abstainCount</b></code>](#abstain-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#abstain-count\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>space</b></code>](#space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Space</b></code>](/reference/types/objects/space.mdx) <Badge class="badge badge--secondary " text="object"/> \{#space\} 
+Reads a single `Space` that is related to this `Proposal`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>proposalActionsConnection</b></code>](#proposal-actions-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionsConnection!</b></code>](/reference/types/objects/proposal-actions-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#proposal-actions-connection\} 
+Reads and enables pagination through a set of `ProposalAction`.
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActionsConnection.<b>first</b></code>](#proposal-proposal-actions-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-actions-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActionsConnection.<b>last</b></code>](#proposal-proposal-actions-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-actions-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActionsConnection.<b>offset</b></code>](#proposal-proposal-actions-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-actions-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActionsConnection.<b>before</b></code>](#proposal-proposal-actions-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-actions-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActionsConnection.<b>after</b></code>](#proposal-proposal-actions-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-actions-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActionsConnection.<b>orderBy</b></code>](#proposal-proposal-actions-connection-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalActionsOrderBy!]</b></code>](/reference/types/enums/proposal-actions-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#proposal-proposal-actions-connection-order-by\} 
+The method to use when ordering `ProposalAction`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActionsConnection.<b>condition</b></code>](#proposal-proposal-actions-connection-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionCondition</b></code>](/reference/types/inputs/proposal-action-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-actions-connection-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActionsConnection.<b>filter</b></code>](#proposal-proposal-actions-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionFilter</b></code>](/reference/types/inputs/proposal-action-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-actions-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>proposalActions</b></code>](#proposal-actions)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalAction!]!</b></code>](/reference/types/objects/proposal-action.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#proposal-actions\} 
+Reads and enables pagination through a set of `ProposalAction`.
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActions.<b>first</b></code>](#proposal-proposal-actions-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-actions-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActions.<b>offset</b></code>](#proposal-proposal-actions-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-actions-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActions.<b>orderBy</b></code>](#proposal-proposal-actions-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalActionsOrderBy!]</b></code>](/reference/types/enums/proposal-actions-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#proposal-proposal-actions-order-by\} 
+The method to use when ordering `ProposalAction`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActions.<b>condition</b></code>](#proposal-proposal-actions-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionCondition</b></code>](/reference/types/inputs/proposal-action-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-actions-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalActions.<b>filter</b></code>](#proposal-proposal-actions-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionFilter</b></code>](/reference/types/inputs/proposal-action-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-actions-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>proposalVotesConnection</b></code>](#proposal-votes-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVotesConnection!</b></code>](/reference/types/objects/proposal-votes-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#proposal-votes-connection\} 
+Reads and enables pagination through a set of `ProposalVote`.
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotesConnection.<b>first</b></code>](#proposal-proposal-votes-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-votes-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotesConnection.<b>last</b></code>](#proposal-proposal-votes-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-votes-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotesConnection.<b>offset</b></code>](#proposal-proposal-votes-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-votes-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotesConnection.<b>before</b></code>](#proposal-proposal-votes-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-votes-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotesConnection.<b>after</b></code>](#proposal-proposal-votes-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-votes-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotesConnection.<b>orderBy</b></code>](#proposal-proposal-votes-connection-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalVotesOrderBy!]</b></code>](/reference/types/enums/proposal-votes-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#proposal-proposal-votes-connection-order-by\} 
+The method to use when ordering `ProposalVote`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotesConnection.<b>condition</b></code>](#proposal-proposal-votes-connection-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVoteCondition</b></code>](/reference/types/inputs/proposal-vote-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-votes-connection-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotesConnection.<b>filter</b></code>](#proposal-proposal-votes-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVoteFilter</b></code>](/reference/types/inputs/proposal-vote-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-votes-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>proposalVotes</b></code>](#proposal-votes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalVote!]!</b></code>](/reference/types/objects/proposal-vote.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#proposal-votes\} 
+Reads and enables pagination through a set of `ProposalVote`.
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotes.<b>first</b></code>](#proposal-proposal-votes-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-votes-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotes.<b>offset</b></code>](#proposal-proposal-votes-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-votes-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotes.<b>orderBy</b></code>](#proposal-proposal-votes-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalVotesOrderBy!]</b></code>](/reference/types/enums/proposal-votes-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#proposal-proposal-votes-order-by\} 
+The method to use when ordering `ProposalVote`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotes.<b>condition</b></code>](#proposal-proposal-votes-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVoteCondition</b></code>](/reference/types/inputs/proposal-vote-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-votes-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalVotes.<b>filter</b></code>](#proposal-proposal-votes-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVoteFilter</b></code>](/reference/types/inputs/proposal-vote-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-votes-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>proposalTallyQueue</b></code>](#proposal-tally-queue)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalTallyQueue</b></code>](/reference/types/objects/proposal-tally-queue.mdx) <Badge class="badge badge--secondary " text="object"/> \{#proposal-tally-queue\} 
+Reads a single `ProposalTallyQueue` that is related to this `Proposal`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Proposal.<b>proposalTallyQueuesConnection</b></code>](#proposal-tally-queues-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalTallyQueuesConnection!</b></code>](/reference/types/objects/proposal-tally-queues-connection.mdx) <Badge class="badge badge--secondary badge--deprecated" text="deprecated"/> <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#proposal-tally-queues-connection\} 
+:::warning[DEPRECATED]
+
+Please use proposalTallyQueue instead
+
+:::
+
+Reads and enables pagination through a set of `ProposalTallyQueue`.
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalTallyQueuesConnection.<b>first</b></code>](#proposal-proposal-tally-queues-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-tally-queues-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalTallyQueuesConnection.<b>last</b></code>](#proposal-proposal-tally-queues-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-tally-queues-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalTallyQueuesConnection.<b>offset</b></code>](#proposal-proposal-tally-queues-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-tally-queues-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalTallyQueuesConnection.<b>before</b></code>](#proposal-proposal-tally-queues-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-tally-queues-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalTallyQueuesConnection.<b>after</b></code>](#proposal-proposal-tally-queues-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-proposal-tally-queues-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalTallyQueuesConnection.<b>orderBy</b></code>](#proposal-proposal-tally-queues-connection-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalTallyQueuesOrderBy!]</b></code>](/reference/types/enums/proposal-tally-queues-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#proposal-proposal-tally-queues-connection-order-by\} 
+The method to use when ordering `ProposalTallyQueue`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalTallyQueuesConnection.<b>condition</b></code>](#proposal-proposal-tally-queues-connection-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalTallyQueueCondition</b></code>](/reference/types/inputs/proposal-tally-queue-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-tally-queues-connection-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Proposal.proposalTallyQueuesConnection.<b>filter</b></code>](#proposal-proposal-tally-queues-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalTallyQueueFilter</b></code>](/reference/types/inputs/proposal-tally-queue-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-proposal-tally-queues-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+
+
+### Interfaces
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Node</b></code>](/reference/types/interfaces/node.mdx) <Badge class="badge badge--secondary " text="interface"/> 
+An object with a globally unique `ID`.
+
+
+
+
+### Returned By
+
+[`proposal`](/reference/operations/queries/proposal.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalByNodeId`](/reference/operations/queries/proposal-by-node-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposals`](/reference/operations/queries/proposals.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`ProposalAction`](/reference/types/objects/proposal-action.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalsConnection`](/reference/types/objects/proposals-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalsEdge`](/reference/types/objects/proposals-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalTallyQueue`](/reference/types/objects/proposal-tally-queue.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalVote`](/reference/types/objects/proposal-vote.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Space`](/reference/types/objects/space.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [DAO Governance: Members, Editors, Proposals](/cookbook/dao-governance)
+
+:::

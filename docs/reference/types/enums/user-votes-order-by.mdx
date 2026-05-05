@@ -1,0 +1,98 @@
+---
+id: user-votes-order-by
+title: UserVotesOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `UserVote`.
+
+
+```graphql
+enum UserVotesOrderBy {
+  NATURAL
+  USER_ID_ASC
+  USER_ID_DESC
+  OBJECT_ID_ASC
+  OBJECT_ID_DESC
+  OBJECT_TYPE_ASC
+  OBJECT_TYPE_DESC
+  SPACE_ID_ASC
+  SPACE_ID_DESC
+  VOTE_TYPE_ASC
+  VOTE_TYPE_DESC
+  VOTED_AT_ASC
+  VOTED_AT_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>USER&#x005F;ID&#x005F;ASC</b></code>](#user-id-asc) \{#user-id-asc\} 
+Order results by user id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>USER&#x005F;ID&#x005F;DESC</b></code>](#user-id-desc) \{#user-id-desc\} 
+Order results by user id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>OBJECT&#x005F;ID&#x005F;ASC</b></code>](#object-id-asc) \{#object-id-asc\} 
+Order results by object id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>OBJECT&#x005F;ID&#x005F;DESC</b></code>](#object-id-desc) \{#object-id-desc\} 
+Order results by object id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>OBJECT&#x005F;TYPE&#x005F;ASC</b></code>](#object-type-asc) \{#object-type-asc\} 
+Order results by object type ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>OBJECT&#x005F;TYPE&#x005F;DESC</b></code>](#object-type-desc) \{#object-type-desc\} 
+Order results by object type descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>SPACE&#x005F;ID&#x005F;ASC</b></code>](#space-id-asc) \{#space-id-asc\} 
+Order results by space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>SPACE&#x005F;ID&#x005F;DESC</b></code>](#space-id-desc) \{#space-id-desc\} 
+Order results by space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>VOTE&#x005F;TYPE&#x005F;ASC</b></code>](#vote-type-asc) \{#vote-type-asc\} 
+Order results by vote type ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>VOTE&#x005F;TYPE&#x005F;DESC</b></code>](#vote-type-desc) \{#vote-type-desc\} 
+Order results by vote type descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>VOTED&#x005F;AT&#x005F;ASC</b></code>](#voted-at-asc) \{#voted-at-asc\} 
+Order results by voted at ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesOrderBy.<b>VOTED&#x005F;AT&#x005F;DESC</b></code>](#voted-at-desc) \{#voted-at-desc\} 
+Order results by voted at descending.
+
+
+
+
+### Member Of
+
+[`userVotes`](/reference/operations/queries/user-votes.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`userVotesConnection`](/reference/operations/queries/user-votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

@@ -1,0 +1,44 @@
+---
+id: local-score
+title: localScore
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Read a single local-score row. Local scores aggregate reputation within one space.
+
+
+```graphql
+localScore(
+  entityId: UUID!
+  spaceId: UUID!
+): LocalScore
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>localScore.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#entity-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>localScore.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>LocalScore</b></code>](/reference/types/objects/local-score.mdx) <Badge class="badge badge--secondary " text="object"/> 
+Aggregate reputation score for an account within a single space.

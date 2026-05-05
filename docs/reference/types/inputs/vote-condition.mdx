@@ -1,0 +1,78 @@
+---
+id: vote-condition
+title: VoteCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `Vote` object types. All fields are tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input VoteCondition {
+  id: Int
+  voterId: UUID
+  objectId: UUID
+  objectType: Int
+  spaceId: UUID
+  vote: Int
+  blockNumber: BigInt
+  blockTimestamp: Datetime
+  createdAt: Datetime
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteCondition.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+Checks for equality with the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteCondition.<b>voterId</b></code>](#voter-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#voter-id\} 
+Checks for equality with the object’s `voterId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteCondition.<b>objectId</b></code>](#object-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#object-id\} 
+Checks for equality with the object’s `objectId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteCondition.<b>objectType</b></code>](#object-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#object-type\} 
+Checks for equality with the object’s `objectType` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteCondition.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+Checks for equality with the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteCondition.<b>vote</b></code>](#vote)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#vote\} 
+Checks for equality with the object’s `vote` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteCondition.<b>blockNumber</b></code>](#block-number)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#block-number\} 
+Checks for equality with the object’s `blockNumber` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteCondition.<b>blockTimestamp</b></code>](#block-timestamp)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#block-timestamp\} 
+Checks for equality with the object’s `blockTimestamp` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteCondition.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-at\} 
+Checks for equality with the object’s `createdAt` field.
+
+
+
+
+### Member Of
+
+[`votes`](/reference/operations/queries/votes.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`votesConnection`](/reference/operations/queries/votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

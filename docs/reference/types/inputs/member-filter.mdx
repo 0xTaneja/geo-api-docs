@@ -1,0 +1,63 @@
+---
+id: member-filter
+title: MemberFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `Member` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input MemberFilter {
+  spaceId: UUIDFilter
+  memberSpaceId: UUIDFilter
+  space: SpaceFilter
+  and: [MemberFilter!]
+  or: [MemberFilter!]
+  not: MemberFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>MemberFilter.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-id\} 
+Filter by the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MemberFilter.<b>memberSpaceId</b></code>](#member-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#member-space-id\} 
+Filter by the object’s `memberSpaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MemberFilter.<b>space</b></code>](#space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space\} 
+Filter by the object’s `space` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MemberFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[MemberFilter!]</b></code>](/reference/types/inputs/member-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MemberFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[MemberFilter!]</b></code>](/reference/types/inputs/member-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MemberFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MemberFilter</b></code>](/reference/types/inputs/member-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`MemberFilter`](/reference/types/inputs/member-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`members`](/reference/operations/queries/members.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`membersConnection`](/reference/operations/queries/members-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`SpaceToManyMemberFilter`](/reference/types/inputs/space-to-many-member-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

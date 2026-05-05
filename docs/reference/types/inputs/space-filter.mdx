@@ -1,0 +1,148 @@
+---
+id: space-filter
+title: SpaceFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `Space` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input SpaceFilter {
+  id: UUIDFilter
+  type: SpaceTypesFilter
+  address: StringFilter
+  topicId: UUIDFilter
+  proposalVotesConnection: SpaceToManyProposalVoteFilter
+  proposalVotesConnectionExist: Boolean
+  proposalsConnection: SpaceToManyProposalFilter
+  proposalsConnectionExist: Boolean
+  editors: SpaceToManyEditorFilter
+  editorsExist: Boolean
+  members: SpaceToManyMemberFilter
+  membersExist: Boolean
+  relationsConnection: SpaceToManyRelationFilter
+  relationsConnectionExist: Boolean
+  relationsByFromSpaceIdConnection: SpaceToManyRelationFilter
+  relationsByFromSpaceIdConnectionExist: Boolean
+  relationsByToSpaceIdConnection: SpaceToManyRelationFilter
+  relationsByToSpaceIdConnectionExist: Boolean
+  valuesConnection: SpaceToManyValueFilter
+  valuesConnectionExist: Boolean
+  and: [SpaceFilter!]
+  or: [SpaceFilter!]
+  not: SpaceFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#id\} 
+Filter by the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>type</b></code>](#type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceTypesFilter</b></code>](/reference/types/inputs/space-types-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#type\} 
+Filter by the object’s `type` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>address</b></code>](#address)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#address\} 
+Filter by the object’s `address` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>topicId</b></code>](#topic-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#topic-id\} 
+Filter by the object’s `topicId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>proposalVotesConnection</b></code>](#proposal-votes-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceToManyProposalVoteFilter</b></code>](/reference/types/inputs/space-to-many-proposal-vote-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-votes-connection\} 
+Filter by the object’s `proposalVotesConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>proposalVotesConnectionExist</b></code>](#proposal-votes-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-votes-connection-exist\} 
+Some related `proposalVotesConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>proposalsConnection</b></code>](#proposals-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceToManyProposalFilter</b></code>](/reference/types/inputs/space-to-many-proposal-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposals-connection\} 
+Filter by the object’s `proposalsConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>proposalsConnectionExist</b></code>](#proposals-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposals-connection-exist\} 
+Some related `proposalsConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>editors</b></code>](#editors)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceToManyEditorFilter</b></code>](/reference/types/inputs/space-to-many-editor-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#editors\} 
+Filter by the object’s `editors` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>editorsExist</b></code>](#editors-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#editors-exist\} 
+Some related `editors` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>members</b></code>](#members)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceToManyMemberFilter</b></code>](/reference/types/inputs/space-to-many-member-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#members\} 
+Filter by the object’s `members` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>membersExist</b></code>](#members-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#members-exist\} 
+Some related `members` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>relationsConnection</b></code>](#relations-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceToManyRelationFilter</b></code>](/reference/types/inputs/space-to-many-relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#relations-connection\} 
+Filter by the object’s `relationsConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>relationsConnectionExist</b></code>](#relations-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#relations-connection-exist\} 
+Some related `relationsConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>relationsByFromSpaceIdConnection</b></code>](#relations-by-from-space-id-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceToManyRelationFilter</b></code>](/reference/types/inputs/space-to-many-relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#relations-by-from-space-id-connection\} 
+Filter by the object’s `relationsByFromSpaceIdConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>relationsByFromSpaceIdConnectionExist</b></code>](#relations-by-from-space-id-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#relations-by-from-space-id-connection-exist\} 
+Some related `relationsByFromSpaceIdConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>relationsByToSpaceIdConnection</b></code>](#relations-by-to-space-id-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceToManyRelationFilter</b></code>](/reference/types/inputs/space-to-many-relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#relations-by-to-space-id-connection\} 
+Filter by the object’s `relationsByToSpaceIdConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>relationsByToSpaceIdConnectionExist</b></code>](#relations-by-to-space-id-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#relations-by-to-space-id-connection-exist\} 
+Some related `relationsByToSpaceIdConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>valuesConnection</b></code>](#values-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceToManyValueFilter</b></code>](/reference/types/inputs/space-to-many-value-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#values-connection\} 
+Filter by the object’s `valuesConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>valuesConnectionExist</b></code>](#values-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#values-connection-exist\} 
+Some related `valuesConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[SpaceFilter!]</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[SpaceFilter!]</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`EditorFilter`](/reference/types/inputs/editor-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`MemberFilter`](/reference/types/inputs/member-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalFilter`](/reference/types/inputs/proposal-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalVoteFilter`](/reference/types/inputs/proposal-vote-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`RelationFilter`](/reference/types/inputs/relation-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SpaceFilter`](/reference/types/inputs/space-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`spaces`](/reference/operations/queries/spaces.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`spacesConnection`](/reference/operations/queries/spaces-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`ValueFilter`](/reference/types/inputs/value-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

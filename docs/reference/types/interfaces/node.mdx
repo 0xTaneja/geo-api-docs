@@ -1,0 +1,42 @@
+---
+id: node
+title: Node
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+An object with a globally unique `ID`.
+
+
+```graphql
+interface Node {
+  nodeId: ID!
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>Node.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+
+
+
+
+### Returned By
+
+[`node`](/reference/operations/queries/node.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Implemented By
+
+[`Editor`](/reference/types/objects/editor.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`EditVersion`](/reference/types/objects/edit-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Entity`](/reference/types/objects/entity.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`GlobalScore`](/reference/types/objects/global-score.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`LocalScore`](/reference/types/objects/local-score.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Member`](/reference/types/objects/member.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Meta`](/reference/types/objects/meta.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Proposal`](/reference/types/objects/proposal.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalAction`](/reference/types/objects/proposal-action.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalTallyQueue`](/reference/types/objects/proposal-tally-queue.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalVote`](/reference/types/objects/proposal-vote.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Relation`](/reference/types/objects/relation.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`RelationVersion`](/reference/types/objects/relation-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Space`](/reference/types/objects/space.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`SpaceScore`](/reference/types/objects/space-score.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Subspace`](/reference/types/objects/subspace.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueVersion`](/reference/types/objects/value-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Vote`](/reference/types/objects/vote.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`VotesCount`](/reference/types/objects/votes-count.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

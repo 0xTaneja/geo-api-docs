@@ -1,0 +1,47 @@
+---
+id: property
+title: property
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Read a single property by ID. Returns the schema-level property record (not the property entity).
+
+
+```graphql
+property(
+  id: UUID
+): PropertyInfo
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>property.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>PropertyInfo</b></code>](/reference/types/objects/property-info.mdx) <Badge class="badge badge--secondary " text="object"/> 
+Schema-level metadata about a property: its name, dataType, value-type constraints, and the on-chain edit it was first introduced in. Every Property entity in the graph also has a corresponding PropertyInfo record.
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Look Up a Property or Type Entity](/cookbook/lookup-property-or-type)
+
+:::

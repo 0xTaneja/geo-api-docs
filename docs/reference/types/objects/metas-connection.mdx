@@ -1,0 +1,53 @@
+---
+id: metas-connection
+title: MetasConnection
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A connection to a list of `Meta` values.
+
+
+```graphql
+type MetasConnection {
+  nodes: [Meta!]!
+  edges: [MetasEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasConnection.<b>nodes</b></code>](#nodes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Meta!]!</b></code>](/reference/types/objects/meta.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#nodes\} 
+A list of `Meta` objects.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasConnection.<b>edges</b></code>](#edges)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[MetasEdge!]!</b></code>](/reference/types/objects/metas-edge.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#edges\} 
+A list of edges which contains the `Meta` and cursor to aid in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasConnection.<b>pageInfo</b></code>](#page-info)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>PageInfo!</b></code>](/reference/types/objects/page-info.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#page-info\} 
+Information to aid in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasConnection.<b>totalCount</b></code>](#total-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int!</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#total-count\} 
+The count of &#x002A;all&#x002A; `Meta` you could get from the connection.
+
+
+
+
+### Returned By
+
+[`metasConnection`](/reference/operations/queries/metas-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

@@ -1,0 +1,67 @@
+---
+id: editors
+title: editors
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads a set of `Editor`.
+
+
+```graphql
+editors(
+  first: Int
+  offset: Int
+  orderBy: [EditorsOrderBy!]
+  condition: EditorCondition
+  filter: EditorFilter
+): [Editor!]
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>editors.<b>first</b></code>](#first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#first\} 
+Only read the first `n` values of the set.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>editors.<b>offset</b></code>](#offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#offset\} 
+Skip the first `n` values.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>editors.<b>orderBy</b></code>](#order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[EditorsOrderBy!]</b></code>](/reference/types/enums/editors-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#order-by\} 
+The method to use when ordering `Editor`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>editors.<b>condition</b></code>](#condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EditorCondition</b></code>](/reference/types/inputs/editor-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>editors.<b>filter</b></code>](#filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EditorFilter</b></code>](/reference/types/inputs/editor-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Editor</b></code>](/reference/types/objects/editor.mdx) <Badge class="badge badge--secondary " text="object"/> 
+An account with editor permission in a DAO space. Editors can submit proposals and vote.
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [DAO Governance: Members, Editors, Proposals](/cookbook/dao-governance)
+
+:::

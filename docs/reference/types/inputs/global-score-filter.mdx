@@ -1,0 +1,63 @@
+---
+id: global-score-filter
+title: GlobalScoreFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `GlobalScore` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input GlobalScoreFilter {
+  entityId: UUIDFilter
+  score: BigFloatFilter
+  updatedAt: DatetimeFilter
+  and: [GlobalScoreFilter!]
+  or: [GlobalScoreFilter!]
+  not: GlobalScoreFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>GlobalScoreFilter.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-id\} 
+Filter by the object’s `entityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>GlobalScoreFilter.<b>score</b></code>](#score)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigFloatFilter</b></code>](/reference/types/inputs/big-float-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#score\} 
+Filter by the object’s `score` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>GlobalScoreFilter.<b>updatedAt</b></code>](#updated-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DatetimeFilter</b></code>](/reference/types/inputs/datetime-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#updated-at\} 
+Filter by the object’s `updatedAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>GlobalScoreFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[GlobalScoreFilter!]</b></code>](/reference/types/inputs/global-score-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>GlobalScoreFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[GlobalScoreFilter!]</b></code>](/reference/types/inputs/global-score-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>GlobalScoreFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>GlobalScoreFilter</b></code>](/reference/types/inputs/global-score-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`GlobalScoreFilter`](/reference/types/inputs/global-score-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`globalScores`](/reference/operations/queries/global-scores.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`globalScoresConnection`](/reference/operations/queries/global-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

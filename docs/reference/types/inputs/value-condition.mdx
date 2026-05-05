@@ -1,0 +1,138 @@
+---
+id: value-condition
+title: ValueCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `Value` object types. All fields are tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input ValueCondition {
+  id: String
+  propertyId: UUID
+  entityId: UUID
+  spaceId: UUID
+  text: String
+  language: String
+  unit: String
+  boolean: Boolean
+  decimal: BigFloat
+  point: String
+  time: String
+  integer: BigInt
+  float: Float
+  bytes: String
+  date: String
+  datetime: String
+  schedule: JSON
+  embedding: JSON
+  timeUtc: Time
+  datetimeUtc: Datetime
+  rect: String
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+Checks for equality with the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>propertyId</b></code>](#property-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#property-id\} 
+Checks for equality with the object’s `propertyId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-id\} 
+Checks for equality with the object’s `entityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+Checks for equality with the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>text</b></code>](#text)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#text\} 
+Checks for equality with the object’s `text` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>language</b></code>](#language)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#language\} 
+Checks for equality with the object’s `language` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>unit</b></code>](#unit)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#unit\} 
+Checks for equality with the object’s `unit` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>boolean</b></code>](#boolean)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#boolean\} 
+Checks for equality with the object’s `boolean` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>decimal</b></code>](#decimal)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigFloat</b></code>](/reference/types/scalars/big-float.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#decimal\} 
+Checks for equality with the object’s `decimal` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>point</b></code>](#point)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#point\} 
+Checks for equality with the object’s `point` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>time</b></code>](#time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#time\} 
+Checks for equality with the object’s `time` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>integer</b></code>](#integer)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#integer\} 
+Checks for equality with the object’s `integer` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>float</b></code>](#float)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Float</b></code>](/reference/types/scalars/float.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#float\} 
+Checks for equality with the object’s `float` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>bytes</b></code>](#bytes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#bytes\} 
+Checks for equality with the object’s `bytes` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>date</b></code>](#date)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#date\} 
+Checks for equality with the object’s `date` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>datetime</b></code>](#datetime)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#datetime\} 
+Checks for equality with the object’s `datetime` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>schedule</b></code>](#schedule)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>JSON</b></code>](/reference/types/scalars/json.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#schedule\} 
+Checks for equality with the object’s `schedule` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>embedding</b></code>](#embedding)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>JSON</b></code>](/reference/types/scalars/json.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#embedding\} 
+Checks for equality with the object’s `embedding` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>timeUtc</b></code>](#time-utc)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Time</b></code>](/reference/types/scalars/time.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#time-utc\} 
+Checks for equality with the object’s `timeUtc` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>datetimeUtc</b></code>](#datetime-utc)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#datetime-utc\} 
+Checks for equality with the object’s `datetimeUtc` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueCondition.<b>rect</b></code>](#rect)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#rect\} 
+Checks for equality with the object’s `rect` field.
+
+
+
+
+### Member Of
+
+[`values`](/reference/operations/queries/values.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`valuesConnection`](/reference/operations/queries/values-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

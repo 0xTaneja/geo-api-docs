@@ -1,0 +1,109 @@
+---
+id: relation-version-condition
+title: RelationVersionCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `RelationVersion` object types. All fields are
+tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input RelationVersionCondition {
+  id: UUID
+  relationId: UUID
+  entityId: UUID
+  typeId: UUID
+  fromEntityId: UUID
+  fromSpaceId: UUID
+  toEntityId: UUID
+  toSpaceId: UUID
+  position: String
+  spaceId: UUID
+  verified: Boolean
+  validFromKey: BigInt
+  validToKey: BigInt
+  contextRootId: UUID
+  contextEdgeTypeId: UUID
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+Checks for equality with the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>relationId</b></code>](#relation-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#relation-id\} 
+Checks for equality with the object’s `relationId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-id\} 
+Checks for equality with the object’s `entityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>typeId</b></code>](#type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#type-id\} 
+Checks for equality with the object’s `typeId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>fromEntityId</b></code>](#from-entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#from-entity-id\} 
+Checks for equality with the object’s `fromEntityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>fromSpaceId</b></code>](#from-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#from-space-id\} 
+Checks for equality with the object’s `fromSpaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>toEntityId</b></code>](#to-entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#to-entity-id\} 
+Checks for equality with the object’s `toEntityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>toSpaceId</b></code>](#to-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#to-space-id\} 
+Checks for equality with the object’s `toSpaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>position</b></code>](#position)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#position\} 
+Checks for equality with the object’s `position` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+Checks for equality with the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>verified</b></code>](#verified)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#verified\} 
+Checks for equality with the object’s `verified` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>validFromKey</b></code>](#valid-from-key)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#valid-from-key\} 
+Checks for equality with the object’s `validFromKey` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>validToKey</b></code>](#valid-to-key)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#valid-to-key\} 
+Checks for equality with the object’s `validToKey` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>contextRootId</b></code>](#context-root-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#context-root-id\} 
+Checks for equality with the object’s `contextRootId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionCondition.<b>contextEdgeTypeId</b></code>](#context-edge-type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#context-edge-type-id\} 
+Checks for equality with the object’s `contextEdgeTypeId` field.
+
+
+
+
+### Member Of
+
+[`relationVersions`](/reference/operations/queries/relation-versions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`relationVersionsConnection`](/reference/operations/queries/relation-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

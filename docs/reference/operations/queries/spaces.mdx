@@ -1,0 +1,67 @@
+---
+id: spaces
+title: spaces
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads a set of `Space`.
+
+
+```graphql
+spaces(
+  first: Int
+  offset: Int
+  orderBy: [SpacesOrderBy!]
+  condition: SpaceCondition
+  filter: SpaceFilter
+): [Space!]
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>spaces.<b>first</b></code>](#first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#first\} 
+Only read the first `n` values of the set.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>spaces.<b>offset</b></code>](#offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#offset\} 
+Skip the first `n` values.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>spaces.<b>orderBy</b></code>](#order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[SpacesOrderBy!]</b></code>](/reference/types/enums/spaces-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#order-by\} 
+The method to use when ordering `Space`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>spaces.<b>condition</b></code>](#condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceCondition</b></code>](/reference/types/inputs/space-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>spaces.<b>filter</b></code>](#filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Space</b></code>](/reference/types/objects/space.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A governance container. Personal spaces are owned by one wallet; DAO spaces are member-governed via proposal/vote. Every entity is published into one or more spaces, and the space determines who can publish further edits and how votes are counted.
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Query a Space's Metadata](/cookbook/query-space-metadata)
+
+:::

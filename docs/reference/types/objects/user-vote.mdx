@@ -1,0 +1,67 @@
+---
+id: user-vote
+title: UserVote
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+One user's vote record on a specific object in a specific space — what the user voted, on what, and when.
+
+
+```graphql
+type UserVote {
+  userId: UUID!
+  objectId: UUID!
+  objectType: Int!
+  spaceId: UUID!
+  voteType: Int!
+  votedAt: Datetime!
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVote.<b>userId</b></code>](#user-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#user-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVote.<b>objectId</b></code>](#object-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#object-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVote.<b>objectType</b></code>](#object-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int!</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#object-type\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVote.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVote.<b>voteType</b></code>](#vote-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int!</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#vote-type\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVote.<b>votedAt</b></code>](#voted-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime!</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#voted-at\} 
+
+
+
+
+
+### Returned By
+
+[`userVoteByUserIdAndObjectIdAndObjectTypeAndSpaceId`](/reference/operations/queries/user-vote-by-user-id-and-object-id-and-object-type-and-space-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`userVotes`](/reference/operations/queries/user-votes.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`UserVotesConnection`](/reference/types/objects/user-votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`UserVotesEdge`](/reference/types/objects/user-votes-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

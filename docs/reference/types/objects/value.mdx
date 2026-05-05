@@ -1,0 +1,184 @@
+---
+id: value
+title: Value
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A typed scalar attached to an entity via a property. Each Value carries data in exactly one of the typed scalar fields (text, integer, float, boolean, date, datetime, etc.) — which one depends on the property's declared dataType.
+
+
+```graphql
+type Value implements Node {
+  nodeId: ID!
+  id: String!
+  propertyId: UUID!
+  entityId: UUID!
+  spaceId: UUID!
+  text: String
+  language: LanguageTag
+  unit: String
+  boolean: Boolean
+  decimal: BigFloat
+  point: GeoPoint
+  time: TimeString
+  integer: BigInt
+  float: Float
+  bytes: Bytes
+  date: DateString
+  datetime: DateTimeString
+  schedule: JSON
+  embedding: JSON
+  timeUtc: Time
+  datetimeUtc: Datetime
+  rect: GeoRect
+  propertyEntity: Entity
+  entity: Entity
+  space: Space
+  property: PropertyInfo
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String!</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+The value's stable UUID. Useful for diffing across edits and for delete operations.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>propertyId</b></code>](#property-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#property-id\} 
+The property this value is attached to (e.g., `a126ca530c8e48d5b88882c734c38935` for Name). Cross-reference with `propertyEntity` to get the human-readable property name.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#entity-id\} 
+The entity this value is attached to.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+The space this value was published in. The same logical entity can carry different values in different spaces.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>text</b></code>](#text)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#text\} 
+The text payload (only set when the property's dataType is TEXT or URL).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>language</b></code>](#language)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>LanguageTag</b></code>](/reference/types/scalars/language-tag.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#language\} 
+BCP-47 language tag for text values, e.g., `en-US`. Null when the value isn't language-tagged.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>unit</b></code>](#unit)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#unit\} 
+Unit hint for numeric values, e.g., `"USD"`, `"meters"`. Free-form string. Null when no unit applies.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>boolean</b></code>](#boolean)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#boolean\} 
+The boolean payload (only set for BOOLEAN properties).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>decimal</b></code>](#decimal)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigFloat</b></code>](/reference/types/scalars/big-float.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#decimal\} 
+The arbitrary-precision decimal payload (only set for DECIMAL properties).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>point</b></code>](#point)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>GeoPoint</b></code>](/reference/types/scalars/geo-point.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#point\} 
+The geographic point payload (only set for POINT properties), in `(lon, lat)` form.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>time</b></code>](#time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>TimeString</b></code>](/reference/types/scalars/time-string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#time\} 
+The time-of-day payload as an unanchored time string (only set for TIME properties).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>integer</b></code>](#integer)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#integer\} 
+The 64-bit integer payload (only set for INTEGER properties). Returned as string-encoded BigInt.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>float</b></code>](#float)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Float</b></code>](/reference/types/scalars/float.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#float\} 
+The 64-bit float payload (only set for FLOAT properties).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>bytes</b></code>](#bytes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Bytes</b></code>](/reference/types/scalars/bytes.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#bytes\} 
+The opaque byte-array payload (only set for BYTES properties), base64-encoded.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>date</b></code>](#date)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DateString</b></code>](/reference/types/scalars/date-string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#date\} 
+The calendar date payload (only set for DATE properties), as `YYYY-MM-DD`. Partial dates are not allowed.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>datetime</b></code>](#datetime)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DateTimeString</b></code>](/reference/types/scalars/date-time-string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#datetime\} 
+The timestamp payload (only set for DATETIME properties), as ISO 8601 with timezone.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>schedule</b></code>](#schedule)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>JSON</b></code>](/reference/types/scalars/json.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#schedule\} 
+The schedule payload (only set for SCHEDULE properties). RFC 5545/7953 schedule object encoded as JSON.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>embedding</b></code>](#embedding)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>JSON</b></code>](/reference/types/scalars/json.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#embedding\} 
+The dense-vector embedding payload (only set for EMBEDDING properties), as a JSON array of floats.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>timeUtc</b></code>](#time-utc)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Time</b></code>](/reference/types/scalars/time.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#time-utc\} 
+Time payload normalized to UTC (computed from `time` + timezone hints). Convenience for time-series queries.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>datetimeUtc</b></code>](#datetime-utc)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#datetime-utc\} 
+Datetime payload normalized to UTC. Convenience for time-series queries.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>rect</b></code>](#rect)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>GeoRect</b></code>](/reference/types/scalars/geo-rect.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#rect\} 
+The bounding-rectangle payload (only set for RECT properties), as two corners.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>propertyEntity</b></code>](#property-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> \{#property-entity\} 
+Reads a single `Entity` that is related to this `Value`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>entity</b></code>](#entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> \{#entity\} 
+Reads a single `Entity` that is related to this `Value`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>space</b></code>](#space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Space</b></code>](/reference/types/objects/space.mdx) <Badge class="badge badge--secondary " text="object"/> \{#space\} 
+Reads a single `Space` that is related to this `Value`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Value.<b>property</b></code>](#property)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>PropertyInfo</b></code>](/reference/types/objects/property-info.mdx) <Badge class="badge badge--secondary " text="object"/> \{#property\} 
+Joined PropertyInfo record for this value's property. Lighter than fetching the full property entity.
+
+
+
+
+### Interfaces
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Node</b></code>](/reference/types/interfaces/node.mdx) <Badge class="badge badge--secondary " text="interface"/> 
+An object with a globally unique `ID`.
+
+
+
+
+### Returned By
+
+[`value`](/reference/operations/queries/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`valueByNodeId`](/reference/operations/queries/value-by-node-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`values`](/reference/operations/queries/values.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`Entity`](/reference/types/objects/entity.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Space`](/reference/types/objects/space.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValuesConnection`](/reference/types/objects/values-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValuesEdge`](/reference/types/objects/values-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Inspect an Entity](/cookbook/inspect-an-entity) — shows reading typed values via the entity → values connection
+- [All Value Types — GRC-20 Reference](/cookbook/value-types) — every typed scalar field with examples
+
+:::

@@ -1,0 +1,90 @@
+---
+id: property-info
+title: PropertyInfo
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Schema-level metadata about a property: its name, dataType, value-type constraints, and the on-chain edit it was first introduced in. Every Property entity in the graph also has a corresponding PropertyInfo record.
+
+
+```graphql
+type PropertyInfo {
+  id: UUID
+  name: String
+  description: String
+  dataTypeId: UUID
+  dataTypeName: String
+  renderableTypeId: UUID
+  renderableTypeName: String
+  format: String
+  isType: Boolean
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfo.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfo.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#name\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfo.<b>description</b></code>](#description)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#description\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfo.<b>dataTypeId</b></code>](#data-type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#data-type-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfo.<b>dataTypeName</b></code>](#data-type-name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#data-type-name\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfo.<b>renderableTypeId</b></code>](#renderable-type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#renderable-type-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfo.<b>renderableTypeName</b></code>](#renderable-type-name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#renderable-type-name\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfo.<b>format</b></code>](#format)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#format\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfo.<b>isType</b></code>](#is-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#is-type\} 
+
+
+
+
+
+### Returned By
+
+[`buildPropertyInfo`](/reference/operations/queries/build-property-info.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`properties`](/reference/operations/queries/properties.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`property`](/reference/operations/queries/property.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`PropertyInfosConnection`](/reference/types/objects/property-infos-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`PropertyInfosEdge`](/reference/types/objects/property-infos-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Relation`](/reference/types/objects/relation.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Look Up a Property or Type Entity](/cookbook/lookup-property-or-type)
+
+:::

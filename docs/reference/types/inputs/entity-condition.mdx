@@ -1,0 +1,58 @@
+---
+id: entity-condition
+title: EntityCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `Entity` object types. All fields are tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input EntityCondition {
+  id: UUID
+  createdAt: String
+  createdAtBlock: String
+  updatedAt: String
+  updatedAtBlock: String
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityCondition.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+Checks for equality with the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityCondition.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-at\} 
+Checks for equality with the object’s `createdAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityCondition.<b>createdAtBlock</b></code>](#created-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-at-block\} 
+Checks for equality with the object’s `createdAtBlock` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityCondition.<b>updatedAt</b></code>](#updated-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#updated-at\} 
+Checks for equality with the object’s `updatedAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityCondition.<b>updatedAtBlock</b></code>](#updated-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#updated-at-block\} 
+Checks for equality with the object’s `updatedAtBlock` field.
+
+
+
+
+### Member Of
+
+[`entities`](/reference/operations/queries/entities.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`entitiesConnection`](/reference/operations/queries/entities-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

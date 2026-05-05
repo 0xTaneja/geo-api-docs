@@ -1,0 +1,53 @@
+---
+id: user-votes-connection
+title: UserVotesConnection
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A connection to a list of `UserVote` values.
+
+
+```graphql
+type UserVotesConnection {
+  nodes: [UserVote!]!
+  edges: [UserVotesEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesConnection.<b>nodes</b></code>](#nodes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[UserVote!]!</b></code>](/reference/types/objects/user-vote.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#nodes\} 
+A list of `UserVote` objects.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesConnection.<b>edges</b></code>](#edges)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[UserVotesEdge!]!</b></code>](/reference/types/objects/user-votes-edge.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#edges\} 
+A list of edges which contains the `UserVote` and cursor to aid in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesConnection.<b>pageInfo</b></code>](#page-info)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>PageInfo!</b></code>](/reference/types/objects/page-info.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#page-info\} 
+Information to aid in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVotesConnection.<b>totalCount</b></code>](#total-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int!</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#total-count\} 
+The count of &#x002A;all&#x002A; `UserVote` you could get from the connection.
+
+
+
+
+### Returned By
+
+[`userVotesConnection`](/reference/operations/queries/user-votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

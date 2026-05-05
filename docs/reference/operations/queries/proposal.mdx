@@ -1,0 +1,39 @@
+---
+id: proposal
+title: proposal
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Read a single governance proposal by ID. Proposals carry the edit content awaiting member votes.
+
+
+```graphql
+proposal(
+  id: UUID!
+): Proposal
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>proposal.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Proposal</b></code>](/reference/types/objects/proposal.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A governance object in a DAO space carrying an edit awaiting member approval. Proposals progress through propose → vote → tally → execute.

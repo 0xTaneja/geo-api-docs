@@ -1,0 +1,78 @@
+---
+id: metas-order-by
+title: MetasOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `Meta`.
+
+
+```graphql
+enum MetasOrderBy {
+  NATURAL
+  ID_ASC
+  ID_DESC
+  CURSOR_ASC
+  CURSOR_DESC
+  BLOCK_NUMBER_ASC
+  BLOCK_NUMBER_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasOrderBy.<b>ID&#x005F;ASC</b></code>](#id-asc) \{#id-asc\} 
+Order results by id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasOrderBy.<b>ID&#x005F;DESC</b></code>](#id-desc) \{#id-desc\} 
+Order results by id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasOrderBy.<b>CURSOR&#x005F;ASC</b></code>](#cursor-asc) \{#cursor-asc\} 
+Order results by cursor ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasOrderBy.<b>CURSOR&#x005F;DESC</b></code>](#cursor-desc) \{#cursor-desc\} 
+Order results by cursor descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasOrderBy.<b>BLOCK&#x005F;NUMBER&#x005F;ASC</b></code>](#block-number-asc) \{#block-number-asc\} 
+Order results by block number ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasOrderBy.<b>BLOCK&#x005F;NUMBER&#x005F;DESC</b></code>](#block-number-desc) \{#block-number-desc\} 
+Order results by block number descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetasOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`metas`](/reference/operations/queries/metas.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`metasConnection`](/reference/operations/queries/metas-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

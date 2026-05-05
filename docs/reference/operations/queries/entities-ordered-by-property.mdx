@@ -1,0 +1,69 @@
+---
+id: entities-ordered-by-property
+title: entitiesOrderedByProperty
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads and enables pagination through a set of `Entity`.
+
+
+```graphql
+entitiesOrderedByProperty(
+  propertyId: UUID
+  spaceId: UUID
+  sortDirection: SortOrder
+  dataType: String
+  first: Int
+  offset: Int
+  filter: EntityFilter
+): [Entity!]
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>entitiesOrderedByProperty.<b>propertyId</b></code>](#property-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#property-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entitiesOrderedByProperty.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entitiesOrderedByProperty.<b>sortDirection</b></code>](#sort-direction)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SortOrder</b></code>](/reference/types/enums/sort-order.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#sort-direction\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entitiesOrderedByProperty.<b>dataType</b></code>](#data-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#data-type\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entitiesOrderedByProperty.<b>first</b></code>](#first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#first\} 
+Only read the first `n` values of the set.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entitiesOrderedByProperty.<b>offset</b></code>](#offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#offset\} 
+Skip the first `n` values.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entitiesOrderedByProperty.<b>filter</b></code>](#filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A node in the Geo knowledge graph. Has typed values (text/integer/date/etc. attached via properties) and typed relations (directed edges to other entities). Entities are not class instances — types are tags applied via the `Types` relation, and an entity can carry multiple types simultaneously.

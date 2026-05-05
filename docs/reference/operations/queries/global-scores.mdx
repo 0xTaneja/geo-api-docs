@@ -1,0 +1,59 @@
+---
+id: global-scores
+title: globalScores
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads a set of `GlobalScore`.
+
+
+```graphql
+globalScores(
+  first: Int
+  offset: Int
+  orderBy: [GlobalScoresOrderBy!]
+  condition: GlobalScoreCondition
+  filter: GlobalScoreFilter
+): [GlobalScore!]
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>globalScores.<b>first</b></code>](#first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#first\} 
+Only read the first `n` values of the set.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>globalScores.<b>offset</b></code>](#offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#offset\} 
+Skip the first `n` values.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>globalScores.<b>orderBy</b></code>](#order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[GlobalScoresOrderBy!]</b></code>](/reference/types/enums/global-scores-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#order-by\} 
+The method to use when ordering `GlobalScore`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>globalScores.<b>condition</b></code>](#condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>GlobalScoreCondition</b></code>](/reference/types/inputs/global-score-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>globalScores.<b>filter</b></code>](#filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>GlobalScoreFilter</b></code>](/reference/types/inputs/global-score-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>GlobalScore</b></code>](/reference/types/objects/global-score.mdx) <Badge class="badge badge--secondary " text="object"/> 
+Aggregate reputation score for an account across all spaces.

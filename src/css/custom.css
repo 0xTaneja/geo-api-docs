@@ -1,0 +1,52 @@
+/**
+ * Brand palette: indigo. Reads cleanly in both light and dark.
+ * Primary in light mode is indigo-600; dark mode lifts to indigo-400.
+ */
+
+:root {
+  /* Light mode: indigo-600 → progressively darker for hover/active */
+  --ifm-color-primary: #4f46e5;
+  --ifm-color-primary-dark: #4338ca;
+  --ifm-color-primary-darker: #3730a3;
+  --ifm-color-primary-darkest: #312e81;
+  --ifm-color-primary-light: #6366f1;
+  --ifm-color-primary-lighter: #818cf8;
+  --ifm-color-primary-lightest: #a5b4fc;
+
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(79, 70, 229, 0.08);
+}
+
+[data-theme='dark'] {
+  /* Dark mode: lighter indigo for readable links on dark BG */
+  --ifm-color-primary: #818cf8;
+  --ifm-color-primary-dark: #6366f1;
+  --ifm-color-primary-darker: #4f46e5;
+  --ifm-color-primary-darkest: #4338ca;
+  --ifm-color-primary-light: #a5b4fc;
+  --ifm-color-primary-lighter: #c7d2fe;
+  --ifm-color-primary-lightest: #e0e7ff;
+
+  --docusaurus-highlighted-code-line-bg: rgba(129, 140, 248, 0.12);
+}
+
+/* ─── Footer styling ─────────────────────────────────────────────────────── */
+
+/* ─── Footer styling — minimalist single-line ────────────────────────────── */
+
+.footer--dark {
+  --ifm-footer-background-color: #0f1020;
+  background: #0f1020;
+  border-top: 1px solid rgba(129, 140, 248, 0.18);
+  padding: 1rem 0;
+}
+
+.footer__copyright {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+}

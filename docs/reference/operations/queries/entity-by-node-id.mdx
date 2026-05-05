@@ -1,0 +1,39 @@
+---
+id: entity-by-node-id
+title: entityByNodeId
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads a single `Entity` using its globally unique `ID`.
+
+
+```graphql
+entityByNodeId(
+  nodeId: ID!
+): Entity
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>entityByNodeId.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+The globally unique `ID` to be used in selecting a single `Entity`.
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A node in the Geo knowledge graph. Has typed values (text/integer/date/etc. attached via properties) and typed relations (directed edges to other entities). Entities are not class instances — types are tags applied via the `Types` relation, and an entity can carry multiple types simultaneously.

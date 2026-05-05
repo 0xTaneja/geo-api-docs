@@ -1,0 +1,83 @@
+---
+id: edit-version-filter
+title: EditVersionFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `EditVersion` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input EditVersionFilter {
+  editId: UUIDFilter
+  blockNumber: BigIntFilter
+  sequence: BigIntFilter
+  versionKey: BigIntFilter
+  createdAt: DatetimeFilter
+  name: StringFilter
+  createdById: UUIDFilter
+  and: [EditVersionFilter!]
+  or: [EditVersionFilter!]
+  not: EditVersionFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>editId</b></code>](#edit-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#edit-id\} 
+Filter by the object’s `editId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>blockNumber</b></code>](#block-number)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#block-number\} 
+Filter by the object’s `blockNumber` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>sequence</b></code>](#sequence)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#sequence\} 
+Filter by the object’s `sequence` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>versionKey</b></code>](#version-key)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigIntFilter</b></code>](/reference/types/inputs/big-int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#version-key\} 
+Filter by the object’s `versionKey` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DatetimeFilter</b></code>](/reference/types/inputs/datetime-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#created-at\} 
+Filter by the object’s `createdAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#name\} 
+Filter by the object’s `name` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>createdById</b></code>](#created-by-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#created-by-id\} 
+Filter by the object’s `createdById` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[EditVersionFilter!]</b></code>](/reference/types/inputs/edit-version-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[EditVersionFilter!]</b></code>](/reference/types/inputs/edit-version-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EditVersionFilter</b></code>](/reference/types/inputs/edit-version-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`EditVersionFilter`](/reference/types/inputs/edit-version-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`editVersions`](/reference/operations/queries/edit-versions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`editVersionsConnection`](/reference/operations/queries/edit-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

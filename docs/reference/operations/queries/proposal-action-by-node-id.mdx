@@ -1,0 +1,39 @@
+---
+id: proposal-action-by-node-id
+title: proposalActionByNodeId
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads a single `ProposalAction` using its globally unique `ID`.
+
+
+```graphql
+proposalActionByNodeId(
+  nodeId: ID!
+): ProposalAction
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>proposalActionByNodeId.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+The globally unique `ID` to be used in selecting a single `ProposalAction`.
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>ProposalAction</b></code>](/reference/types/objects/proposal-action.mdx) <Badge class="badge badge--secondary " text="object"/> 
+One chain-side action (membership add, membership remove, edit publish, etc.) bundled inside a proposal's execution payload.

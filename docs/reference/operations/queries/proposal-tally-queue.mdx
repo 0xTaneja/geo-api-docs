@@ -1,0 +1,39 @@
+---
+id: proposal-tally-queue
+title: proposalTallyQueue
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Read one tally-queue record. The tally queue tracks proposals waiting to be finalized after voting closes.
+
+
+```graphql
+proposalTallyQueue(
+  proposalId: UUID!
+): ProposalTallyQueue
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>proposalTallyQueue.<b>proposalId</b></code>](#proposal-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>ProposalTallyQueue</b></code>](/reference/types/objects/proposal-tally-queue.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A queued proposal awaiting tally finalization after the voting window closes.

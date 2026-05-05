@@ -1,0 +1,63 @@
+---
+id: meta-filter
+title: MetaFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `Meta` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input MetaFilter {
+  id: StringFilter
+  cursor: StringFilter
+  blockNumber: StringFilter
+  and: [MetaFilter!]
+  or: [MetaFilter!]
+  not: MetaFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>MetaFilter.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#id\} 
+Filter by the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetaFilter.<b>cursor</b></code>](#cursor)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#cursor\} 
+Filter by the object’s `cursor` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetaFilter.<b>blockNumber</b></code>](#block-number)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#block-number\} 
+Filter by the object’s `blockNumber` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetaFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[MetaFilter!]</b></code>](/reference/types/inputs/meta-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetaFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[MetaFilter!]</b></code>](/reference/types/inputs/meta-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetaFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MetaFilter</b></code>](/reference/types/inputs/meta-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`MetaFilter`](/reference/types/inputs/meta-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`metas`](/reference/operations/queries/metas.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`metasConnection`](/reference/operations/queries/metas-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

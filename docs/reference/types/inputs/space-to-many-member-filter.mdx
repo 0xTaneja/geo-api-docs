@@ -1,0 +1,48 @@
+---
+id: space-to-many-member-filter
+title: SpaceToManyMemberFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against many `Member` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input SpaceToManyMemberFilter {
+  every: MemberFilter
+  some: MemberFilter
+  none: MemberFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceToManyMemberFilter.<b>every</b></code>](#every)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MemberFilter</b></code>](/reference/types/inputs/member-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#every\} 
+Every related `Member` matches the filter criteria. All fields are combined with a logical ‘and.’
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceToManyMemberFilter.<b>some</b></code>](#some)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MemberFilter</b></code>](/reference/types/inputs/member-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#some\} 
+Some related `Member` matches the filter criteria. All fields are combined with a logical ‘and.’
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceToManyMemberFilter.<b>none</b></code>](#none)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MemberFilter</b></code>](/reference/types/inputs/member-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#none\} 
+No related `Member` matches the filter criteria. All fields are combined with a logical ‘and.’
+
+
+
+
+### Member Of
+
+[`SpaceFilter`](/reference/types/inputs/space-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

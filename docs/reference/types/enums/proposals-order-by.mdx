@@ -1,0 +1,198 @@
+---
+id: proposals-order-by
+title: ProposalsOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `Proposal`.
+
+
+```graphql
+enum ProposalsOrderBy {
+  NATURAL
+  ID_ASC
+  ID_DESC
+  SPACE_ID_ASC
+  SPACE_ID_DESC
+  PROPOSED_BY_ASC
+  PROPOSED_BY_DESC
+  VOTING_MODE_ASC
+  VOTING_MODE_DESC
+  START_TIME_ASC
+  START_TIME_DESC
+  END_TIME_ASC
+  END_TIME_DESC
+  QUORUM_ASC
+  QUORUM_DESC
+  THRESHOLD_ASC
+  THRESHOLD_DESC
+  EXECUTED_AT_ASC
+  EXECUTED_AT_DESC
+  CREATED_AT_ASC
+  CREATED_AT_DESC
+  CREATED_AT_BLOCK_ASC
+  CREATED_AT_BLOCK_DESC
+  NAME_ASC
+  NAME_DESC
+  YES_COUNT_ASC
+  YES_COUNT_DESC
+  NO_COUNT_ASC
+  NO_COUNT_DESC
+  ABSTAIN_COUNT_ASC
+  ABSTAIN_COUNT_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>ID&#x005F;ASC</b></code>](#id-asc) \{#id-asc\} 
+Order results by id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>ID&#x005F;DESC</b></code>](#id-desc) \{#id-desc\} 
+Order results by id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>SPACE&#x005F;ID&#x005F;ASC</b></code>](#space-id-asc) \{#space-id-asc\} 
+Order results by space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>SPACE&#x005F;ID&#x005F;DESC</b></code>](#space-id-desc) \{#space-id-desc\} 
+Order results by space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>PROPOSED&#x005F;BY&#x005F;ASC</b></code>](#proposed-by-asc) \{#proposed-by-asc\} 
+Order results by proposed by ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>PROPOSED&#x005F;BY&#x005F;DESC</b></code>](#proposed-by-desc) \{#proposed-by-desc\} 
+Order results by proposed by descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>VOTING&#x005F;MODE&#x005F;ASC</b></code>](#voting-mode-asc) \{#voting-mode-asc\} 
+Order results by voting mode ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>VOTING&#x005F;MODE&#x005F;DESC</b></code>](#voting-mode-desc) \{#voting-mode-desc\} 
+Order results by voting mode descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>START&#x005F;TIME&#x005F;ASC</b></code>](#start-time-asc) \{#start-time-asc\} 
+Order results by start time ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>START&#x005F;TIME&#x005F;DESC</b></code>](#start-time-desc) \{#start-time-desc\} 
+Order results by start time descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>END&#x005F;TIME&#x005F;ASC</b></code>](#end-time-asc) \{#end-time-asc\} 
+Order results by end time ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>END&#x005F;TIME&#x005F;DESC</b></code>](#end-time-desc) \{#end-time-desc\} 
+Order results by end time descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>QUORUM&#x005F;ASC</b></code>](#quorum-asc) \{#quorum-asc\} 
+Order results by quorum ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>QUORUM&#x005F;DESC</b></code>](#quorum-desc) \{#quorum-desc\} 
+Order results by quorum descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>THRESHOLD&#x005F;ASC</b></code>](#threshold-asc) \{#threshold-asc\} 
+Order results by threshold ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>THRESHOLD&#x005F;DESC</b></code>](#threshold-desc) \{#threshold-desc\} 
+Order results by threshold descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>EXECUTED&#x005F;AT&#x005F;ASC</b></code>](#executed-at-asc) \{#executed-at-asc\} 
+Order results by executed at ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>EXECUTED&#x005F;AT&#x005F;DESC</b></code>](#executed-at-desc) \{#executed-at-desc\} 
+Order results by executed at descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>CREATED&#x005F;AT&#x005F;ASC</b></code>](#created-at-asc) \{#created-at-asc\} 
+Order results by created at ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>CREATED&#x005F;AT&#x005F;DESC</b></code>](#created-at-desc) \{#created-at-desc\} 
+Order results by created at descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>CREATED&#x005F;AT&#x005F;BLOCK&#x005F;ASC</b></code>](#created-at-block-asc) \{#created-at-block-asc\} 
+Order results by created at block ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>CREATED&#x005F;AT&#x005F;BLOCK&#x005F;DESC</b></code>](#created-at-block-desc) \{#created-at-block-desc\} 
+Order results by created at block descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>NAME&#x005F;ASC</b></code>](#name-asc) \{#name-asc\} 
+Order results by name ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>NAME&#x005F;DESC</b></code>](#name-desc) \{#name-desc\} 
+Order results by name descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>YES&#x005F;COUNT&#x005F;ASC</b></code>](#yes-count-asc) \{#yes-count-asc\} 
+Order results by yes count ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>YES&#x005F;COUNT&#x005F;DESC</b></code>](#yes-count-desc) \{#yes-count-desc\} 
+Order results by yes count descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>NO&#x005F;COUNT&#x005F;ASC</b></code>](#no-count-asc) \{#no-count-asc\} 
+Order results by no count ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>NO&#x005F;COUNT&#x005F;DESC</b></code>](#no-count-desc) \{#no-count-desc\} 
+Order results by no count descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>ABSTAIN&#x005F;COUNT&#x005F;ASC</b></code>](#abstain-count-asc) \{#abstain-count-asc\} 
+Order results by abstain count ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>ABSTAIN&#x005F;COUNT&#x005F;DESC</b></code>](#abstain-count-desc) \{#abstain-count-desc\} 
+Order results by abstain count descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`proposals`](/reference/operations/queries/proposals.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalsConnection`](/reference/operations/queries/proposals-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

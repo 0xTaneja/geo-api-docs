@@ -1,0 +1,43 @@
+---
+id: voting-mode
+title: VotingMode
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+No description
+
+
+```graphql
+enum VotingMode {
+  FAST
+  SLOW
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>VotingMode.<b>FAST</b></code>](#fast) \{#fast\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotingMode.<b>SLOW</b></code>](#slow) \{#slow\} 
+
+
+
+
+
+### Member Of
+
+[`Proposal`](/reference/types/objects/proposal.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalCondition`](/reference/types/inputs/proposal-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`VotingModeFilter`](/reference/types/inputs/voting-mode-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

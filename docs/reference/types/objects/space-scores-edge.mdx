@@ -1,0 +1,43 @@
+---
+id: space-scores-edge
+title: SpaceScoresEdge
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A `SpaceScore` edge in the connection.
+
+
+```graphql
+type SpaceScoresEdge {
+  cursor: Cursor
+  node: SpaceScore!
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresEdge.<b>cursor</b></code>](#cursor)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#cursor\} 
+A cursor for use in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoresEdge.<b>node</b></code>](#node)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceScore!</b></code>](/reference/types/objects/space-score.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#node\} 
+The `SpaceScore` at the end of the edge.
+
+
+
+
+### Member Of
+
+[`SpaceScoresConnection`](/reference/types/objects/space-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

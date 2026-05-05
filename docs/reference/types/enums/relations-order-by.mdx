@@ -1,0 +1,168 @@
+---
+id: relations-order-by
+title: RelationsOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `Relation`.
+
+
+```graphql
+enum RelationsOrderBy {
+  NATURAL
+  ID_ASC
+  ID_DESC
+  ENTITY_ID_ASC
+  ENTITY_ID_DESC
+  TYPE_ID_ASC
+  TYPE_ID_DESC
+  FROM_ENTITY_ID_ASC
+  FROM_ENTITY_ID_DESC
+  FROM_SPACE_ID_ASC
+  FROM_SPACE_ID_DESC
+  FROM_VERSION_ID_ASC
+  FROM_VERSION_ID_DESC
+  TO_ENTITY_ID_ASC
+  TO_ENTITY_ID_DESC
+  TO_SPACE_ID_ASC
+  TO_SPACE_ID_DESC
+  TO_VERSION_ID_ASC
+  TO_VERSION_ID_DESC
+  POSITION_ASC
+  POSITION_DESC
+  SPACE_ID_ASC
+  SPACE_ID_DESC
+  VERIFIED_ASC
+  VERIFIED_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>ID&#x005F;ASC</b></code>](#id-asc) \{#id-asc\} 
+Order results by id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>ID&#x005F;DESC</b></code>](#id-desc) \{#id-desc\} 
+Order results by id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>ENTITY&#x005F;ID&#x005F;ASC</b></code>](#entity-id-asc) \{#entity-id-asc\} 
+Order results by entity id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>ENTITY&#x005F;ID&#x005F;DESC</b></code>](#entity-id-desc) \{#entity-id-desc\} 
+Order results by entity id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>TYPE&#x005F;ID&#x005F;ASC</b></code>](#type-id-asc) \{#type-id-asc\} 
+Order results by type id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>TYPE&#x005F;ID&#x005F;DESC</b></code>](#type-id-desc) \{#type-id-desc\} 
+Order results by type id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>FROM&#x005F;ENTITY&#x005F;ID&#x005F;ASC</b></code>](#from-entity-id-asc) \{#from-entity-id-asc\} 
+Order results by from entity id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>FROM&#x005F;ENTITY&#x005F;ID&#x005F;DESC</b></code>](#from-entity-id-desc) \{#from-entity-id-desc\} 
+Order results by from entity id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>FROM&#x005F;SPACE&#x005F;ID&#x005F;ASC</b></code>](#from-space-id-asc) \{#from-space-id-asc\} 
+Order results by from space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>FROM&#x005F;SPACE&#x005F;ID&#x005F;DESC</b></code>](#from-space-id-desc) \{#from-space-id-desc\} 
+Order results by from space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>FROM&#x005F;VERSION&#x005F;ID&#x005F;ASC</b></code>](#from-version-id-asc) \{#from-version-id-asc\} 
+Order results by from version id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>FROM&#x005F;VERSION&#x005F;ID&#x005F;DESC</b></code>](#from-version-id-desc) \{#from-version-id-desc\} 
+Order results by from version id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>TO&#x005F;ENTITY&#x005F;ID&#x005F;ASC</b></code>](#to-entity-id-asc) \{#to-entity-id-asc\} 
+Order results by to entity id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>TO&#x005F;ENTITY&#x005F;ID&#x005F;DESC</b></code>](#to-entity-id-desc) \{#to-entity-id-desc\} 
+Order results by to entity id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>TO&#x005F;SPACE&#x005F;ID&#x005F;ASC</b></code>](#to-space-id-asc) \{#to-space-id-asc\} 
+Order results by to space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>TO&#x005F;SPACE&#x005F;ID&#x005F;DESC</b></code>](#to-space-id-desc) \{#to-space-id-desc\} 
+Order results by to space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>TO&#x005F;VERSION&#x005F;ID&#x005F;ASC</b></code>](#to-version-id-asc) \{#to-version-id-asc\} 
+Order results by to version id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>TO&#x005F;VERSION&#x005F;ID&#x005F;DESC</b></code>](#to-version-id-desc) \{#to-version-id-desc\} 
+Order results by to version id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>POSITION&#x005F;ASC</b></code>](#position-asc) \{#position-asc\} 
+Order results by position ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>POSITION&#x005F;DESC</b></code>](#position-desc) \{#position-desc\} 
+Order results by position descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>SPACE&#x005F;ID&#x005F;ASC</b></code>](#space-id-asc) \{#space-id-asc\} 
+Order results by space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>SPACE&#x005F;ID&#x005F;DESC</b></code>](#space-id-desc) \{#space-id-desc\} 
+Order results by space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>VERIFIED&#x005F;ASC</b></code>](#verified-asc) \{#verified-asc\} 
+Order results by verified ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>VERIFIED&#x005F;DESC</b></code>](#verified-desc) \{#verified-desc\} 
+Order results by verified descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`relations`](/reference/operations/queries/relations.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`relationsConnection`](/reference/operations/queries/relations-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

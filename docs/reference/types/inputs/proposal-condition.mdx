@@ -1,0 +1,109 @@
+---
+id: proposal-condition
+title: ProposalCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `Proposal` object types. All fields are tested
+for equality and combined with a logical ‘and.’
+
+
+```graphql
+input ProposalCondition {
+  id: UUID
+  spaceId: UUID
+  proposedBy: UUID
+  votingMode: VotingMode
+  startTime: BigInt
+  endTime: BigInt
+  quorum: BigInt
+  threshold: BigInt
+  executedAt: BigInt
+  createdAt: String
+  createdAtBlock: String
+  name: String
+  yesCount: BigInt
+  noCount: BigInt
+  abstainCount: BigInt
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+Checks for equality with the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+Checks for equality with the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>proposedBy</b></code>](#proposed-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposed-by\} 
+Checks for equality with the object’s `proposedBy` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>votingMode</b></code>](#voting-mode)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VotingMode</b></code>](/reference/types/enums/voting-mode.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#voting-mode\} 
+Checks for equality with the object’s `votingMode` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>startTime</b></code>](#start-time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#start-time\} 
+Checks for equality with the object’s `startTime` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>endTime</b></code>](#end-time)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#end-time\} 
+Checks for equality with the object’s `endTime` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>quorum</b></code>](#quorum)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#quorum\} 
+Checks for equality with the object’s `quorum` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>threshold</b></code>](#threshold)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#threshold\} 
+Checks for equality with the object’s `threshold` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>executedAt</b></code>](#executed-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#executed-at\} 
+Checks for equality with the object’s `executedAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-at\} 
+Checks for equality with the object’s `createdAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>createdAtBlock</b></code>](#created-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-at-block\} 
+Checks for equality with the object’s `createdAtBlock` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#name\} 
+Checks for equality with the object’s `name` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>yesCount</b></code>](#yes-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#yes-count\} 
+Checks for equality with the object’s `yesCount` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>noCount</b></code>](#no-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#no-count\} 
+Checks for equality with the object’s `noCount` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalCondition.<b>abstainCount</b></code>](#abstain-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#abstain-count\} 
+Checks for equality with the object’s `abstainCount` field.
+
+
+
+
+### Member Of
+
+[`proposals`](/reference/operations/queries/proposals.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalsConnection`](/reference/operations/queries/proposals-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

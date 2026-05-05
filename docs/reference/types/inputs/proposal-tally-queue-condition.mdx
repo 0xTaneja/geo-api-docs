@@ -1,0 +1,44 @@
+---
+id: proposal-tally-queue-condition
+title: ProposalTallyQueueCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `ProposalTallyQueue` object types. All fields are
+tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input ProposalTallyQueueCondition {
+  proposalId: UUID
+  queuedAt: Datetime
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueueCondition.<b>proposalId</b></code>](#proposal-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-id\} 
+Checks for equality with the object’s `proposalId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueueCondition.<b>queuedAt</b></code>](#queued-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#queued-at\} 
+Checks for equality with the object’s `queuedAt` field.
+
+
+
+
+### Member Of
+
+[`proposalTallyQueues`](/reference/operations/queries/proposal-tally-queues.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalTallyQueuesConnection`](/reference/operations/queries/proposal-tally-queues-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

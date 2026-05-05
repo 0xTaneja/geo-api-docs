@@ -1,0 +1,28 @@
+---
+id: big-float
+title: BigFloat
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A floating point number that requires more precision than IEEE 754 binary 64
+
+
+```graphql
+scalar BigFloat
+```
+
+
+### Member Of
+
+[`BigFloatFilter`](/reference/types/inputs/big-float-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`GlobalScore`](/reference/types/objects/global-score.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`GlobalScoreCondition`](/reference/types/inputs/global-score-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`LocalScore`](/reference/types/objects/local-score.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`LocalScoreCondition`](/reference/types/inputs/local-score-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SpaceScore`](/reference/types/objects/space-score.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`SpaceScoreCondition`](/reference/types/inputs/space-score-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueCondition`](/reference/types/inputs/value-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ValueVersion`](/reference/types/objects/value-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueVersionCondition`](/reference/types/inputs/value-version-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

@@ -1,0 +1,48 @@
+---
+id: meta-condition
+title: MetaCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `Meta` object types. All fields are tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input MetaCondition {
+  id: String
+  cursor: String
+  blockNumber: String
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>MetaCondition.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+Checks for equality with the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetaCondition.<b>cursor</b></code>](#cursor)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#cursor\} 
+Checks for equality with the object’s `cursor` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MetaCondition.<b>blockNumber</b></code>](#block-number)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#block-number\} 
+Checks for equality with the object’s `blockNumber` field.
+
+
+
+
+### Member Of
+
+[`metas`](/reference/operations/queries/metas.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`metasConnection`](/reference/operations/queries/metas-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

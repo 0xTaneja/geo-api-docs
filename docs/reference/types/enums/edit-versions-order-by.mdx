@@ -1,0 +1,118 @@
+---
+id: edit-versions-order-by
+title: EditVersionsOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `EditVersion`.
+
+
+```graphql
+enum EditVersionsOrderBy {
+  NATURAL
+  EDIT_ID_ASC
+  EDIT_ID_DESC
+  BLOCK_NUMBER_ASC
+  BLOCK_NUMBER_DESC
+  SEQUENCE_ASC
+  SEQUENCE_DESC
+  VERSION_KEY_ASC
+  VERSION_KEY_DESC
+  CREATED_AT_ASC
+  CREATED_AT_DESC
+  NAME_ASC
+  NAME_DESC
+  CREATED_BY_ID_ASC
+  CREATED_BY_ID_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>EDIT&#x005F;ID&#x005F;ASC</b></code>](#edit-id-asc) \{#edit-id-asc\} 
+Order results by edit id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>EDIT&#x005F;ID&#x005F;DESC</b></code>](#edit-id-desc) \{#edit-id-desc\} 
+Order results by edit id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>BLOCK&#x005F;NUMBER&#x005F;ASC</b></code>](#block-number-asc) \{#block-number-asc\} 
+Order results by block number ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>BLOCK&#x005F;NUMBER&#x005F;DESC</b></code>](#block-number-desc) \{#block-number-desc\} 
+Order results by block number descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>SEQUENCE&#x005F;ASC</b></code>](#sequence-asc) \{#sequence-asc\} 
+Order results by sequence ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>SEQUENCE&#x005F;DESC</b></code>](#sequence-desc) \{#sequence-desc\} 
+Order results by sequence descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>VERSION&#x005F;KEY&#x005F;ASC</b></code>](#version-key-asc) \{#version-key-asc\} 
+Order results by version key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>VERSION&#x005F;KEY&#x005F;DESC</b></code>](#version-key-desc) \{#version-key-desc\} 
+Order results by version key descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>CREATED&#x005F;AT&#x005F;ASC</b></code>](#created-at-asc) \{#created-at-asc\} 
+Order results by created at ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>CREATED&#x005F;AT&#x005F;DESC</b></code>](#created-at-desc) \{#created-at-desc\} 
+Order results by created at descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>NAME&#x005F;ASC</b></code>](#name-asc) \{#name-asc\} 
+Order results by name ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>NAME&#x005F;DESC</b></code>](#name-desc) \{#name-desc\} 
+Order results by name descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>CREATED&#x005F;BY&#x005F;ID&#x005F;ASC</b></code>](#created-by-id-asc) \{#created-by-id-asc\} 
+Order results by created by id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>CREATED&#x005F;BY&#x005F;ID&#x005F;DESC</b></code>](#created-by-id-desc) \{#created-by-id-desc\} 
+Order results by created by id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`editVersions`](/reference/operations/queries/edit-versions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`editVersionsConnection`](/reference/operations/queries/edit-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

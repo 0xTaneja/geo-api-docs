@@ -1,0 +1,198 @@
+---
+id: relation-versions-order-by
+title: RelationVersionsOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `RelationVersion`.
+
+
+```graphql
+enum RelationVersionsOrderBy {
+  NATURAL
+  ID_ASC
+  ID_DESC
+  RELATION_ID_ASC
+  RELATION_ID_DESC
+  ENTITY_ID_ASC
+  ENTITY_ID_DESC
+  TYPE_ID_ASC
+  TYPE_ID_DESC
+  FROM_ENTITY_ID_ASC
+  FROM_ENTITY_ID_DESC
+  FROM_SPACE_ID_ASC
+  FROM_SPACE_ID_DESC
+  TO_ENTITY_ID_ASC
+  TO_ENTITY_ID_DESC
+  TO_SPACE_ID_ASC
+  TO_SPACE_ID_DESC
+  POSITION_ASC
+  POSITION_DESC
+  SPACE_ID_ASC
+  SPACE_ID_DESC
+  VERIFIED_ASC
+  VERIFIED_DESC
+  VALID_FROM_KEY_ASC
+  VALID_FROM_KEY_DESC
+  VALID_TO_KEY_ASC
+  VALID_TO_KEY_DESC
+  CONTEXT_ROOT_ID_ASC
+  CONTEXT_ROOT_ID_DESC
+  CONTEXT_EDGE_TYPE_ID_ASC
+  CONTEXT_EDGE_TYPE_ID_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>ID&#x005F;ASC</b></code>](#id-asc) \{#id-asc\} 
+Order results by id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>ID&#x005F;DESC</b></code>](#id-desc) \{#id-desc\} 
+Order results by id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>RELATION&#x005F;ID&#x005F;ASC</b></code>](#relation-id-asc) \{#relation-id-asc\} 
+Order results by relation id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>RELATION&#x005F;ID&#x005F;DESC</b></code>](#relation-id-desc) \{#relation-id-desc\} 
+Order results by relation id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>ENTITY&#x005F;ID&#x005F;ASC</b></code>](#entity-id-asc) \{#entity-id-asc\} 
+Order results by entity id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>ENTITY&#x005F;ID&#x005F;DESC</b></code>](#entity-id-desc) \{#entity-id-desc\} 
+Order results by entity id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>TYPE&#x005F;ID&#x005F;ASC</b></code>](#type-id-asc) \{#type-id-asc\} 
+Order results by type id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>TYPE&#x005F;ID&#x005F;DESC</b></code>](#type-id-desc) \{#type-id-desc\} 
+Order results by type id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>FROM&#x005F;ENTITY&#x005F;ID&#x005F;ASC</b></code>](#from-entity-id-asc) \{#from-entity-id-asc\} 
+Order results by from entity id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>FROM&#x005F;ENTITY&#x005F;ID&#x005F;DESC</b></code>](#from-entity-id-desc) \{#from-entity-id-desc\} 
+Order results by from entity id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>FROM&#x005F;SPACE&#x005F;ID&#x005F;ASC</b></code>](#from-space-id-asc) \{#from-space-id-asc\} 
+Order results by from space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>FROM&#x005F;SPACE&#x005F;ID&#x005F;DESC</b></code>](#from-space-id-desc) \{#from-space-id-desc\} 
+Order results by from space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>TO&#x005F;ENTITY&#x005F;ID&#x005F;ASC</b></code>](#to-entity-id-asc) \{#to-entity-id-asc\} 
+Order results by to entity id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>TO&#x005F;ENTITY&#x005F;ID&#x005F;DESC</b></code>](#to-entity-id-desc) \{#to-entity-id-desc\} 
+Order results by to entity id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>TO&#x005F;SPACE&#x005F;ID&#x005F;ASC</b></code>](#to-space-id-asc) \{#to-space-id-asc\} 
+Order results by to space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>TO&#x005F;SPACE&#x005F;ID&#x005F;DESC</b></code>](#to-space-id-desc) \{#to-space-id-desc\} 
+Order results by to space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>POSITION&#x005F;ASC</b></code>](#position-asc) \{#position-asc\} 
+Order results by position ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>POSITION&#x005F;DESC</b></code>](#position-desc) \{#position-desc\} 
+Order results by position descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>SPACE&#x005F;ID&#x005F;ASC</b></code>](#space-id-asc) \{#space-id-asc\} 
+Order results by space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>SPACE&#x005F;ID&#x005F;DESC</b></code>](#space-id-desc) \{#space-id-desc\} 
+Order results by space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>VERIFIED&#x005F;ASC</b></code>](#verified-asc) \{#verified-asc\} 
+Order results by verified ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>VERIFIED&#x005F;DESC</b></code>](#verified-desc) \{#verified-desc\} 
+Order results by verified descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>VALID&#x005F;FROM&#x005F;KEY&#x005F;ASC</b></code>](#valid-from-key-asc) \{#valid-from-key-asc\} 
+Order results by valid from key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>VALID&#x005F;FROM&#x005F;KEY&#x005F;DESC</b></code>](#valid-from-key-desc) \{#valid-from-key-desc\} 
+Order results by valid from key descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>VALID&#x005F;TO&#x005F;KEY&#x005F;ASC</b></code>](#valid-to-key-asc) \{#valid-to-key-asc\} 
+Order results by valid to key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>VALID&#x005F;TO&#x005F;KEY&#x005F;DESC</b></code>](#valid-to-key-desc) \{#valid-to-key-desc\} 
+Order results by valid to key descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>CONTEXT&#x005F;ROOT&#x005F;ID&#x005F;ASC</b></code>](#context-root-id-asc) \{#context-root-id-asc\} 
+Order results by context root id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>CONTEXT&#x005F;ROOT&#x005F;ID&#x005F;DESC</b></code>](#context-root-id-desc) \{#context-root-id-desc\} 
+Order results by context root id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>CONTEXT&#x005F;EDGE&#x005F;TYPE&#x005F;ID&#x005F;ASC</b></code>](#context-edge-type-id-asc) \{#context-edge-type-id-asc\} 
+Order results by context edge type id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>CONTEXT&#x005F;EDGE&#x005F;TYPE&#x005F;ID&#x005F;DESC</b></code>](#context-edge-type-id-desc) \{#context-edge-type-id-desc\} 
+Order results by context edge type id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationVersionsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`relationVersions`](/reference/operations/queries/relation-versions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`relationVersionsConnection`](/reference/operations/queries/relation-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

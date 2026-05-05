@@ -1,0 +1,161 @@
+---
+id: relation-filter
+title: RelationFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `Relation` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input RelationFilter {
+  id: UUIDFilter
+  entityId: UUIDFilter
+  typeId: UUIDFilter
+  fromEntityId: UUIDFilter
+  fromSpaceId: UUIDFilter
+  fromVersionId: UUIDFilter
+  toEntityId: UUIDFilter
+  toSpaceId: UUIDFilter
+  toVersionId: UUIDFilter
+  position: StringFilter
+  spaceId: UUIDFilter
+  verified: BooleanFilter
+  typeEntity: EntityFilter
+  entity: EntityFilter
+  fromEntity: EntityFilter
+  toEntity: EntityFilter
+  space: SpaceFilter
+  fromSpace: SpaceFilter
+  fromSpaceExists: Boolean
+  toSpace: SpaceFilter
+  toSpaceExists: Boolean
+  and: [RelationFilter!]
+  or: [RelationFilter!]
+  not: RelationFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#id\} 
+Filter by the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-id\} 
+Filter by the object’s `entityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>typeId</b></code>](#type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#type-id\} 
+Filter by the object’s `typeId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>fromEntityId</b></code>](#from-entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#from-entity-id\} 
+Filter by the object’s `fromEntityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>fromSpaceId</b></code>](#from-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#from-space-id\} 
+Filter by the object’s `fromSpaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>fromVersionId</b></code>](#from-version-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#from-version-id\} 
+Filter by the object’s `fromVersionId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>toEntityId</b></code>](#to-entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#to-entity-id\} 
+Filter by the object’s `toEntityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>toSpaceId</b></code>](#to-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#to-space-id\} 
+Filter by the object’s `toSpaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>toVersionId</b></code>](#to-version-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#to-version-id\} 
+Filter by the object’s `toVersionId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>position</b></code>](#position)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#position\} 
+Filter by the object’s `position` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-id\} 
+Filter by the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>verified</b></code>](#verified)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BooleanFilter</b></code>](/reference/types/inputs/boolean-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#verified\} 
+Filter by the object’s `verified` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>typeEntity</b></code>](#type-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#type-entity\} 
+Filter by the object’s `typeEntity` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>entity</b></code>](#entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity\} 
+Filter by the object’s `entity` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>fromEntity</b></code>](#from-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#from-entity\} 
+Filter by the object’s `fromEntity` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>toEntity</b></code>](#to-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#to-entity\} 
+Filter by the object’s `toEntity` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>space</b></code>](#space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space\} 
+Filter by the object’s `space` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>fromSpace</b></code>](#from-space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#from-space\} 
+Filter by the object’s `fromSpace` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>fromSpaceExists</b></code>](#from-space-exists)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#from-space-exists\} 
+A related `fromSpace` exists.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>toSpace</b></code>](#to-space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#to-space\} 
+Filter by the object’s `toSpace` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>toSpaceExists</b></code>](#to-space-exists)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#to-space-exists\} 
+A related `toSpace` exists.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationFilter!]</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationFilter!]</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>RelationFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`EntityToManyRelationFilter`](/reference/types/inputs/entity-to-many-relation-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`RelationFilter`](/reference/types/inputs/relation-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`relations`](/reference/operations/queries/relations.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`relationsConnection`](/reference/operations/queries/relations-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`SpaceToManyRelationFilter`](/reference/types/inputs/space-to-many-relation-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Traverse Relations (Outbound + Backlinks)](/cookbook/traverse-relations)
+
+:::

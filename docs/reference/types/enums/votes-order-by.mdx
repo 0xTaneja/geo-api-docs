@@ -1,0 +1,138 @@
+---
+id: votes-order-by
+title: VotesOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `Vote`.
+
+
+```graphql
+enum VotesOrderBy {
+  NATURAL
+  ID_ASC
+  ID_DESC
+  VOTER_ID_ASC
+  VOTER_ID_DESC
+  OBJECT_ID_ASC
+  OBJECT_ID_DESC
+  OBJECT_TYPE_ASC
+  OBJECT_TYPE_DESC
+  SPACE_ID_ASC
+  SPACE_ID_DESC
+  VOTE_ASC
+  VOTE_DESC
+  BLOCK_NUMBER_ASC
+  BLOCK_NUMBER_DESC
+  BLOCK_TIMESTAMP_ASC
+  BLOCK_TIMESTAMP_DESC
+  CREATED_AT_ASC
+  CREATED_AT_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>ID&#x005F;ASC</b></code>](#id-asc) \{#id-asc\} 
+Order results by id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>ID&#x005F;DESC</b></code>](#id-desc) \{#id-desc\} 
+Order results by id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>VOTER&#x005F;ID&#x005F;ASC</b></code>](#voter-id-asc) \{#voter-id-asc\} 
+Order results by voter id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>VOTER&#x005F;ID&#x005F;DESC</b></code>](#voter-id-desc) \{#voter-id-desc\} 
+Order results by voter id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>OBJECT&#x005F;ID&#x005F;ASC</b></code>](#object-id-asc) \{#object-id-asc\} 
+Order results by object id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>OBJECT&#x005F;ID&#x005F;DESC</b></code>](#object-id-desc) \{#object-id-desc\} 
+Order results by object id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>OBJECT&#x005F;TYPE&#x005F;ASC</b></code>](#object-type-asc) \{#object-type-asc\} 
+Order results by object type ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>OBJECT&#x005F;TYPE&#x005F;DESC</b></code>](#object-type-desc) \{#object-type-desc\} 
+Order results by object type descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>SPACE&#x005F;ID&#x005F;ASC</b></code>](#space-id-asc) \{#space-id-asc\} 
+Order results by space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>SPACE&#x005F;ID&#x005F;DESC</b></code>](#space-id-desc) \{#space-id-desc\} 
+Order results by space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>VOTE&#x005F;ASC</b></code>](#vote-asc) \{#vote-asc\} 
+Order results by vote ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>VOTE&#x005F;DESC</b></code>](#vote-desc) \{#vote-desc\} 
+Order results by vote descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>BLOCK&#x005F;NUMBER&#x005F;ASC</b></code>](#block-number-asc) \{#block-number-asc\} 
+Order results by block number ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>BLOCK&#x005F;NUMBER&#x005F;DESC</b></code>](#block-number-desc) \{#block-number-desc\} 
+Order results by block number descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>BLOCK&#x005F;TIMESTAMP&#x005F;ASC</b></code>](#block-timestamp-asc) \{#block-timestamp-asc\} 
+Order results by block timestamp ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>BLOCK&#x005F;TIMESTAMP&#x005F;DESC</b></code>](#block-timestamp-desc) \{#block-timestamp-desc\} 
+Order results by block timestamp descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>CREATED&#x005F;AT&#x005F;ASC</b></code>](#created-at-asc) \{#created-at-asc\} 
+Order results by created at ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>CREATED&#x005F;AT&#x005F;DESC</b></code>](#created-at-desc) \{#created-at-desc\} 
+Order results by created at descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VotesOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`votes`](/reference/operations/queries/votes.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`votesConnection`](/reference/operations/queries/votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

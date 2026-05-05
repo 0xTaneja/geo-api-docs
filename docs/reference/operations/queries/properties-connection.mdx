@@ -1,0 +1,70 @@
+---
+id: properties-connection
+title: propertiesConnection
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads and enables pagination through a set of `PropertyInfo`.
+
+
+```graphql
+propertiesConnection(
+  spaceId: UUID
+  first: Int
+  last: Int
+  offset: Int
+  before: Cursor
+  after: Cursor
+  filter: PropertyInfoFilter
+): PropertyInfosConnection
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>propertiesConnection.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>propertiesConnection.<b>first</b></code>](#first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#first\} 
+Only read the first `n` values of the set.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>propertiesConnection.<b>last</b></code>](#last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#last\} 
+Only read the last `n` values of the set.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>propertiesConnection.<b>offset</b></code>](#offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>propertiesConnection.<b>before</b></code>](#before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#before\} 
+Read all values in the set before (above) this cursor.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>propertiesConnection.<b>after</b></code>](#after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#after\} 
+Read all values in the set after (below) this cursor.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>propertiesConnection.<b>filter</b></code>](#filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>PropertyInfoFilter</b></code>](/reference/types/inputs/property-info-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>PropertyInfosConnection</b></code>](/reference/types/objects/property-infos-connection.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A connection to a list of `PropertyInfo` values.

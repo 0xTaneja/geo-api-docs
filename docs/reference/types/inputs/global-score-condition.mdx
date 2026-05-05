@@ -1,0 +1,49 @@
+---
+id: global-score-condition
+title: GlobalScoreCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `GlobalScore` object types. All fields are tested
+for equality and combined with a logical ‘and.’
+
+
+```graphql
+input GlobalScoreCondition {
+  entityId: UUID
+  score: BigFloat
+  updatedAt: Datetime
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>GlobalScoreCondition.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-id\} 
+Checks for equality with the object’s `entityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>GlobalScoreCondition.<b>score</b></code>](#score)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigFloat</b></code>](/reference/types/scalars/big-float.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#score\} 
+Checks for equality with the object’s `score` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>GlobalScoreCondition.<b>updatedAt</b></code>](#updated-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#updated-at\} 
+Checks for equality with the object’s `updatedAt` field.
+
+
+
+
+### Member Of
+
+[`globalScores`](/reference/operations/queries/global-scores.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`globalScoresConnection`](/reference/operations/queries/global-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

@@ -1,0 +1,44 @@
+---
+id: subspace
+title: subspace
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Read a single subspace relationship by ID. Subspaces let one space appear nested inside another for navigation.
+
+
+```graphql
+subspace(
+  parentSpaceId: UUID!
+  childSpaceId: UUID!
+): Subspace
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>subspace.<b>parentSpaceId</b></code>](#parent-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#parent-space-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>subspace.<b>childSpaceId</b></code>](#child-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#child-space-id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Subspace</b></code>](/reference/types/objects/subspace.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A parent-child relationship between two spaces. Lets one space surface another's content as a nested view.

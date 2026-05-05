@@ -1,0 +1,83 @@
+---
+id: proposal-action-type
+title: ProposalActionType
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+No description
+
+
+```graphql
+enum ProposalActionType {
+  ADD_MEMBER
+  REMOVE_MEMBER
+  ADD_EDITOR
+  REMOVE_EDITOR
+  UNFLAG_EDITOR
+  PUBLISH
+  FLAG
+  UNFLAG
+  UPDATE_VOTING_SETTINGS
+  UNKNOWN
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>ADD&#x005F;MEMBER</b></code>](#add-member) \{#add-member\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>REMOVE&#x005F;MEMBER</b></code>](#remove-member) \{#remove-member\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>ADD&#x005F;EDITOR</b></code>](#add-editor) \{#add-editor\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>REMOVE&#x005F;EDITOR</b></code>](#remove-editor) \{#remove-editor\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>UNFLAG&#x005F;EDITOR</b></code>](#unflag-editor) \{#unflag-editor\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>PUBLISH</b></code>](#publish) \{#publish\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>FLAG</b></code>](#flag) \{#flag\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>UNFLAG</b></code>](#unflag) \{#unflag\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>UPDATE&#x005F;VOTING&#x005F;SETTINGS</b></code>](#update-voting-settings) \{#update-voting-settings\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionType.<b>UNKNOWN</b></code>](#unknown) \{#unknown\} 
+
+
+
+
+
+### Member Of
+
+[`ProposalAction`](/reference/types/objects/proposal-action.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalActionCondition`](/reference/types/inputs/proposal-action-condition.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalActionTypeFilter`](/reference/types/inputs/proposal-action-type-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

@@ -1,0 +1,43 @@
+---
+id: proposal-votes-edge
+title: ProposalVotesEdge
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A `ProposalVote` edge in the connection.
+
+
+```graphql
+type ProposalVotesEdge {
+  cursor: Cursor
+  node: ProposalVote!
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalVotesEdge.<b>cursor</b></code>](#cursor)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#cursor\} 
+A cursor for use in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalVotesEdge.<b>node</b></code>](#node)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVote!</b></code>](/reference/types/objects/proposal-vote.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#node\} 
+The `ProposalVote` at the end of the edge.
+
+
+
+
+### Member Of
+
+[`ProposalVotesConnection`](/reference/types/objects/proposal-votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

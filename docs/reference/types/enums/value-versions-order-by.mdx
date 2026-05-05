@@ -1,0 +1,298 @@
+---
+id: value-versions-order-by
+title: ValueVersionsOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `ValueVersion`.
+
+
+```graphql
+enum ValueVersionsOrderBy {
+  NATURAL
+  ID_ASC
+  ID_DESC
+  ENTITY_ID_ASC
+  ENTITY_ID_DESC
+  PROPERTY_ID_ASC
+  PROPERTY_ID_DESC
+  SPACE_ID_ASC
+  SPACE_ID_DESC
+  VALID_FROM_KEY_ASC
+  VALID_FROM_KEY_DESC
+  VALID_TO_KEY_ASC
+  VALID_TO_KEY_DESC
+  LANGUAGE_ASC
+  LANGUAGE_DESC
+  UNIT_ASC
+  UNIT_DESC
+  TEXT_ASC
+  TEXT_DESC
+  BOOLEAN_ASC
+  BOOLEAN_DESC
+  DECIMAL_ASC
+  DECIMAL_DESC
+  TIME_ASC
+  TIME_DESC
+  POINT_ASC
+  POINT_DESC
+  INTEGER_ASC
+  INTEGER_DESC
+  FLOAT_ASC
+  FLOAT_DESC
+  BYTES_ASC
+  BYTES_DESC
+  DATE_ASC
+  DATE_DESC
+  DATETIME_ASC
+  DATETIME_DESC
+  SCHEDULE_ASC
+  SCHEDULE_DESC
+  EMBEDDING_ASC
+  EMBEDDING_DESC
+  TIME_UTC_ASC
+  TIME_UTC_DESC
+  DATETIME_UTC_ASC
+  DATETIME_UTC_DESC
+  CONTEXT_ROOT_ID_ASC
+  CONTEXT_ROOT_ID_DESC
+  CONTEXT_EDGE_TYPE_ID_ASC
+  CONTEXT_EDGE_TYPE_ID_DESC
+  RECT_ASC
+  RECT_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>ID&#x005F;ASC</b></code>](#id-asc) \{#id-asc\} 
+Order results by id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>ID&#x005F;DESC</b></code>](#id-desc) \{#id-desc\} 
+Order results by id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>ENTITY&#x005F;ID&#x005F;ASC</b></code>](#entity-id-asc) \{#entity-id-asc\} 
+Order results by entity id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>ENTITY&#x005F;ID&#x005F;DESC</b></code>](#entity-id-desc) \{#entity-id-desc\} 
+Order results by entity id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>PROPERTY&#x005F;ID&#x005F;ASC</b></code>](#property-id-asc) \{#property-id-asc\} 
+Order results by property id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>PROPERTY&#x005F;ID&#x005F;DESC</b></code>](#property-id-desc) \{#property-id-desc\} 
+Order results by property id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>SPACE&#x005F;ID&#x005F;ASC</b></code>](#space-id-asc) \{#space-id-asc\} 
+Order results by space id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>SPACE&#x005F;ID&#x005F;DESC</b></code>](#space-id-desc) \{#space-id-desc\} 
+Order results by space id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>VALID&#x005F;FROM&#x005F;KEY&#x005F;ASC</b></code>](#valid-from-key-asc) \{#valid-from-key-asc\} 
+Order results by valid from key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>VALID&#x005F;FROM&#x005F;KEY&#x005F;DESC</b></code>](#valid-from-key-desc) \{#valid-from-key-desc\} 
+Order results by valid from key descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>VALID&#x005F;TO&#x005F;KEY&#x005F;ASC</b></code>](#valid-to-key-asc) \{#valid-to-key-asc\} 
+Order results by valid to key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>VALID&#x005F;TO&#x005F;KEY&#x005F;DESC</b></code>](#valid-to-key-desc) \{#valid-to-key-desc\} 
+Order results by valid to key descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>LANGUAGE&#x005F;ASC</b></code>](#language-asc) \{#language-asc\} 
+Order results by language ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>LANGUAGE&#x005F;DESC</b></code>](#language-desc) \{#language-desc\} 
+Order results by language descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>UNIT&#x005F;ASC</b></code>](#unit-asc) \{#unit-asc\} 
+Order results by unit ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>UNIT&#x005F;DESC</b></code>](#unit-desc) \{#unit-desc\} 
+Order results by unit descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>TEXT&#x005F;ASC</b></code>](#text-asc) \{#text-asc\} 
+Order results by text ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>TEXT&#x005F;DESC</b></code>](#text-desc) \{#text-desc\} 
+Order results by text descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>BOOLEAN&#x005F;ASC</b></code>](#boolean-asc) \{#boolean-asc\} 
+Order results by boolean ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>BOOLEAN&#x005F;DESC</b></code>](#boolean-desc) \{#boolean-desc\} 
+Order results by boolean descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>DECIMAL&#x005F;ASC</b></code>](#decimal-asc) \{#decimal-asc\} 
+Order results by decimal ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>DECIMAL&#x005F;DESC</b></code>](#decimal-desc) \{#decimal-desc\} 
+Order results by decimal descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>TIME&#x005F;ASC</b></code>](#time-asc) \{#time-asc\} 
+Order results by time ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>TIME&#x005F;DESC</b></code>](#time-desc) \{#time-desc\} 
+Order results by time descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>POINT&#x005F;ASC</b></code>](#point-asc) \{#point-asc\} 
+Order results by point ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>POINT&#x005F;DESC</b></code>](#point-desc) \{#point-desc\} 
+Order results by point descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>INTEGER&#x005F;ASC</b></code>](#integer-asc) \{#integer-asc\} 
+Order results by integer ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>INTEGER&#x005F;DESC</b></code>](#integer-desc) \{#integer-desc\} 
+Order results by integer descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>FLOAT&#x005F;ASC</b></code>](#float-asc) \{#float-asc\} 
+Order results by float ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>FLOAT&#x005F;DESC</b></code>](#float-desc) \{#float-desc\} 
+Order results by float descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>BYTES&#x005F;ASC</b></code>](#bytes-asc) \{#bytes-asc\} 
+Order results by bytes ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>BYTES&#x005F;DESC</b></code>](#bytes-desc) \{#bytes-desc\} 
+Order results by bytes descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>DATE&#x005F;ASC</b></code>](#date-asc) \{#date-asc\} 
+Order results by date ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>DATE&#x005F;DESC</b></code>](#date-desc) \{#date-desc\} 
+Order results by date descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>DATETIME&#x005F;ASC</b></code>](#datetime-asc) \{#datetime-asc\} 
+Order results by datetime ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>DATETIME&#x005F;DESC</b></code>](#datetime-desc) \{#datetime-desc\} 
+Order results by datetime descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>SCHEDULE&#x005F;ASC</b></code>](#schedule-asc) \{#schedule-asc\} 
+Order results by schedule ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>SCHEDULE&#x005F;DESC</b></code>](#schedule-desc) \{#schedule-desc\} 
+Order results by schedule descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>EMBEDDING&#x005F;ASC</b></code>](#embedding-asc) \{#embedding-asc\} 
+Order results by embedding ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>EMBEDDING&#x005F;DESC</b></code>](#embedding-desc) \{#embedding-desc\} 
+Order results by embedding descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>TIME&#x005F;UTC&#x005F;ASC</b></code>](#time-utc-asc) \{#time-utc-asc\} 
+Order results by time utc ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>TIME&#x005F;UTC&#x005F;DESC</b></code>](#time-utc-desc) \{#time-utc-desc\} 
+Order results by time utc descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>DATETIME&#x005F;UTC&#x005F;ASC</b></code>](#datetime-utc-asc) \{#datetime-utc-asc\} 
+Order results by datetime utc ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>DATETIME&#x005F;UTC&#x005F;DESC</b></code>](#datetime-utc-desc) \{#datetime-utc-desc\} 
+Order results by datetime utc descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>CONTEXT&#x005F;ROOT&#x005F;ID&#x005F;ASC</b></code>](#context-root-id-asc) \{#context-root-id-asc\} 
+Order results by context root id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>CONTEXT&#x005F;ROOT&#x005F;ID&#x005F;DESC</b></code>](#context-root-id-desc) \{#context-root-id-desc\} 
+Order results by context root id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>CONTEXT&#x005F;EDGE&#x005F;TYPE&#x005F;ID&#x005F;ASC</b></code>](#context-edge-type-id-asc) \{#context-edge-type-id-asc\} 
+Order results by context edge type id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>CONTEXT&#x005F;EDGE&#x005F;TYPE&#x005F;ID&#x005F;DESC</b></code>](#context-edge-type-id-desc) \{#context-edge-type-id-desc\} 
+Order results by context edge type id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>RECT&#x005F;ASC</b></code>](#rect-asc) \{#rect-asc\} 
+Order results by rect ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>RECT&#x005F;DESC</b></code>](#rect-desc) \{#rect-desc\} 
+Order results by rect descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ValueVersionsOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`valueVersions`](/reference/operations/queries/value-versions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`valueVersionsConnection`](/reference/operations/queries/value-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

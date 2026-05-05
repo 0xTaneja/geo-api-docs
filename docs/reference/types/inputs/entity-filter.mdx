@@ -1,0 +1,164 @@
+---
+id: entity-filter
+title: EntityFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `Entity` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input EntityFilter {
+  id: UUIDFilter
+  createdAt: StringFilter
+  createdAtBlock: StringFilter
+  updatedAt: StringFilter
+  updatedAtBlock: StringFilter
+  description: StringFilter
+  name: StringFilter
+  spaceIds: UUIDListFilter
+  typeIds: UUIDListFilter
+  relationsByTypeIdConnection: EntityToManyRelationFilter
+  relationsByTypeIdConnectionExist: Boolean
+  relationsWhereEntity: EntityToManyRelationFilter
+  relationsWhereEntityExist: Boolean
+  relations: EntityToManyRelationFilter
+  relationsExist: Boolean
+  backlinks: EntityToManyRelationFilter
+  backlinksExist: Boolean
+  valuesByPropertyIdConnection: EntityToManyValueFilter
+  valuesByPropertyIdConnectionExist: Boolean
+  values: EntityToManyValueFilter
+  valuesExist: Boolean
+  and: [EntityFilter!]
+  or: [EntityFilter!]
+  not: EntityFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#id\} 
+Filter by the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#created-at\} 
+Filter by the object’s `createdAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>createdAtBlock</b></code>](#created-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#created-at-block\} 
+Filter by the object’s `createdAtBlock` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>updatedAt</b></code>](#updated-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#updated-at\} 
+Filter by the object’s `updatedAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>updatedAtBlock</b></code>](#updated-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#updated-at-block\} 
+Filter by the object’s `updatedAtBlock` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>description</b></code>](#description)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#description\} 
+Filter by the object’s `description` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>StringFilter</b></code>](/reference/types/inputs/string-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#name\} 
+Filter by the object’s `name` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>spaceIds</b></code>](#space-ids)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDListFilter</b></code>](/reference/types/inputs/uuidlist-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-ids\} 
+Filter by the object’s `spaceIds` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>typeIds</b></code>](#type-ids)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDListFilter</b></code>](/reference/types/inputs/uuidlist-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#type-ids\} 
+Filter by the object’s `typeIds` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>relationsByTypeIdConnection</b></code>](#relations-by-type-id-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityToManyRelationFilter</b></code>](/reference/types/inputs/entity-to-many-relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#relations-by-type-id-connection\} 
+Filter by the object’s `relationsByTypeIdConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>relationsByTypeIdConnectionExist</b></code>](#relations-by-type-id-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#relations-by-type-id-connection-exist\} 
+Some related `relationsByTypeIdConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>relationsWhereEntity</b></code>](#relations-where-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityToManyRelationFilter</b></code>](/reference/types/inputs/entity-to-many-relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#relations-where-entity\} 
+Filter by the object’s `relationsWhereEntity` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>relationsWhereEntityExist</b></code>](#relations-where-entity-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#relations-where-entity-exist\} 
+Some related `relationsWhereEntity` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>relations</b></code>](#relations)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityToManyRelationFilter</b></code>](/reference/types/inputs/entity-to-many-relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#relations\} 
+Filter by the object’s `relations` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>relationsExist</b></code>](#relations-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#relations-exist\} 
+Some related `relations` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>backlinks</b></code>](#backlinks)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityToManyRelationFilter</b></code>](/reference/types/inputs/entity-to-many-relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#backlinks\} 
+Filter by the object’s `backlinks` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>backlinksExist</b></code>](#backlinks-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#backlinks-exist\} 
+Some related `backlinks` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>valuesByPropertyIdConnection</b></code>](#values-by-property-id-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityToManyValueFilter</b></code>](/reference/types/inputs/entity-to-many-value-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#values-by-property-id-connection\} 
+Filter by the object’s `valuesByPropertyIdConnection` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>valuesByPropertyIdConnectionExist</b></code>](#values-by-property-id-connection-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#values-by-property-id-connection-exist\} 
+Some related `valuesByPropertyIdConnection` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>values</b></code>](#values)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityToManyValueFilter</b></code>](/reference/types/inputs/entity-to-many-value-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#values\} 
+Filter by the object’s `values` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>valuesExist</b></code>](#values-exist)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#values-exist\} 
+Some related `values` exist.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[EntityFilter!]</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[EntityFilter!]</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EntityFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`entities`](/reference/operations/queries/entities.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`entitiesConnection`](/reference/operations/queries/entities-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`entitiesOrderedByProperty`](/reference/operations/queries/entities-ordered-by-property.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`entitiesOrderedByPropertyConnection`](/reference/operations/queries/entities-ordered-by-property-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`EntityFilter`](/reference/types/inputs/entity-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`RelationFilter`](/reference/types/inputs/relation-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`search`](/reference/operations/queries/search.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`searchConnection`](/reference/operations/queries/search-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`typesList`](/reference/operations/queries/types-list.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`typesListConnection`](/reference/operations/queries/types-list-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`ValueFilter`](/reference/types/inputs/value-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Filter Entities by Relation](/cookbook/filter-by-relation)
+- [Find Entities by Name](/cookbook/find-by-name) — uses the name filter
+- [Search Scoped to a Single Space](/cookbook/scoped-search) — `name` + `spaceIds` combined filter
+- [Bulk Lookup by Name List](/cookbook/bulk-name-lookup) — the `in` operator on `StringFilter`
+
+:::

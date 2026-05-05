@@ -1,0 +1,39 @@
+---
+id: build-property-info
+title: buildPropertyInfo
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Internal builder query used to assemble PropertyInfo objects from raw schema rows. Most users won't call this directly.
+
+
+```graphql
+buildPropertyInfo(
+  entityId: UUID
+): PropertyInfo
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>buildPropertyInfo.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>PropertyInfo</b></code>](/reference/types/objects/property-info.mdx) <Badge class="badge badge--secondary " text="object"/> 
+Schema-level metadata about a property: its name, dataType, value-type constraints, and the on-chain edit it was first introduced in. Every Property entity in the graph also has a corresponding PropertyInfo record.

@@ -1,0 +1,48 @@
+---
+id: proposal-to-many-proposal-action-filter
+title: ProposalToManyProposalActionFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against many `ProposalAction` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input ProposalToManyProposalActionFilter {
+  every: ProposalActionFilter
+  some: ProposalActionFilter
+  none: ProposalActionFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalToManyProposalActionFilter.<b>every</b></code>](#every)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionFilter</b></code>](/reference/types/inputs/proposal-action-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#every\} 
+Every related `ProposalAction` matches the filter criteria. All fields are combined with a logical ‘and.’
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalToManyProposalActionFilter.<b>some</b></code>](#some)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionFilter</b></code>](/reference/types/inputs/proposal-action-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#some\} 
+Some related `ProposalAction` matches the filter criteria. All fields are combined with a logical ‘and.’
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalToManyProposalActionFilter.<b>none</b></code>](#none)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionFilter</b></code>](/reference/types/inputs/proposal-action-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#none\} 
+No related `ProposalAction` matches the filter criteria. All fields are combined with a logical ‘and.’
+
+
+
+
+### Member Of
+
+[`ProposalFilter`](/reference/types/inputs/proposal-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

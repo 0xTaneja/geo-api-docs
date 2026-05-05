@@ -1,0 +1,677 @@
+---
+id: space
+title: Space
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A governance container. Personal spaces are owned by one wallet; DAO spaces are member-governed via proposal/vote. Every entity is published into one or more spaces, and the space determines who can publish further edits and how votes are counted.
+
+
+```graphql
+type Space implements Node {
+  nodeId: ID!
+  id: UUID!
+  type: SpaceTypes!
+  address: String!
+  topicId: UUID
+  proposalVotesConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [ProposalVotesOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: ProposalVoteCondition
+    filter: ProposalVoteFilter
+  ): ProposalVotesConnection!
+  proposalVotes(
+    first: Int
+    offset: Int
+    orderBy: [ProposalVotesOrderBy!]
+    condition: ProposalVoteCondition
+    filter: ProposalVoteFilter
+  ): [ProposalVote!]!
+  proposalsConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [ProposalsOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: ProposalCondition
+    filter: ProposalFilter
+  ): ProposalsConnection!
+  proposals(
+    first: Int
+    offset: Int
+    orderBy: [ProposalsOrderBy!]
+    condition: ProposalCondition
+    filter: ProposalFilter
+  ): [Proposal!]!
+  editors(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [EditorsOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: EditorCondition
+    filter: EditorFilter
+  ): EditorsConnection!
+  editorsList(
+    first: Int
+    offset: Int
+    orderBy: [EditorsOrderBy!]
+    condition: EditorCondition
+    filter: EditorFilter
+  ): [Editor!]!
+  members(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [MembersOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: MemberCondition
+    filter: MemberFilter
+  ): MembersConnection!
+  membersList(
+    first: Int
+    offset: Int
+    orderBy: [MembersOrderBy!]
+    condition: MemberCondition
+    filter: MemberFilter
+  ): [Member!]!
+  relationsConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [RelationsOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): RelationsConnection!
+  relations(
+    first: Int
+    offset: Int
+    orderBy: [RelationsOrderBy!]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): [Relation!]!
+  relationsByFromSpaceIdConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [RelationsOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): RelationsConnection!
+  relationsByFromSpaceId(
+    first: Int
+    offset: Int
+    orderBy: [RelationsOrderBy!]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): [Relation!]!
+  relationsByToSpaceIdConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [RelationsOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): RelationsConnection!
+  relationsByToSpaceId(
+    first: Int
+    offset: Int
+    orderBy: [RelationsOrderBy!]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): [Relation!]!
+  valuesConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [ValuesOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: ValueCondition
+    filter: ValueFilter
+  ): ValuesConnection!
+  values(
+    first: Int
+    offset: Int
+    orderBy: [ValuesOrderBy!]
+    condition: ValueCondition
+    filter: ValueFilter
+  ): [Value!]!
+  page: Entity
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+The space's UUID. Stored as bytes16 hex on chain.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>type</b></code>](#type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceTypes!</b></code>](/reference/types/enums/space-types.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="enum"/> \{#type\} 
+Either `PERSONAL` (single-wallet ownership) or `DAO` (community-governed). Determines the publish flow — personalSpace.publishEdit vs daoSpace.proposeEdit in the SDK.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>address</b></code>](#address)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String!</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#address\} 
+The space's on-chain contract address. Different from the spaceId.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>topicId</b></code>](#topic-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#topic-id\} 
+If this space is associated with a Topic entity, the Topic's UUID. Otherwise null.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>proposalVotesConnection</b></code>](#proposal-votes-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVotesConnection!</b></code>](/reference/types/objects/proposal-votes-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#proposal-votes-connection\} 
+Reads and enables pagination through a set of `ProposalVote`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotesConnection.<b>first</b></code>](#space-proposal-votes-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposal-votes-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotesConnection.<b>last</b></code>](#space-proposal-votes-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposal-votes-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotesConnection.<b>offset</b></code>](#space-proposal-votes-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposal-votes-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotesConnection.<b>before</b></code>](#space-proposal-votes-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposal-votes-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotesConnection.<b>after</b></code>](#space-proposal-votes-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposal-votes-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotesConnection.<b>orderBy</b></code>](#space-proposal-votes-connection-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalVotesOrderBy!]</b></code>](/reference/types/enums/proposal-votes-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-proposal-votes-connection-order-by\} 
+The method to use when ordering `ProposalVote`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotesConnection.<b>condition</b></code>](#space-proposal-votes-connection-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVoteCondition</b></code>](/reference/types/inputs/proposal-vote-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-proposal-votes-connection-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotesConnection.<b>filter</b></code>](#space-proposal-votes-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVoteFilter</b></code>](/reference/types/inputs/proposal-vote-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-proposal-votes-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>proposalVotes</b></code>](#proposal-votes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalVote!]!</b></code>](/reference/types/objects/proposal-vote.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#proposal-votes\} 
+Reads and enables pagination through a set of `ProposalVote`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotes.<b>first</b></code>](#space-proposal-votes-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposal-votes-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotes.<b>offset</b></code>](#space-proposal-votes-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposal-votes-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotes.<b>orderBy</b></code>](#space-proposal-votes-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalVotesOrderBy!]</b></code>](/reference/types/enums/proposal-votes-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-proposal-votes-order-by\} 
+The method to use when ordering `ProposalVote`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotes.<b>condition</b></code>](#space-proposal-votes-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVoteCondition</b></code>](/reference/types/inputs/proposal-vote-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-proposal-votes-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalVotes.<b>filter</b></code>](#space-proposal-votes-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalVoteFilter</b></code>](/reference/types/inputs/proposal-vote-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-proposal-votes-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>proposalsConnection</b></code>](#proposals-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalsConnection!</b></code>](/reference/types/objects/proposals-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#proposals-connection\} 
+Reads and enables pagination through a set of `Proposal`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalsConnection.<b>first</b></code>](#space-proposals-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposals-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalsConnection.<b>last</b></code>](#space-proposals-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposals-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalsConnection.<b>offset</b></code>](#space-proposals-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposals-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalsConnection.<b>before</b></code>](#space-proposals-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposals-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalsConnection.<b>after</b></code>](#space-proposals-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposals-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalsConnection.<b>orderBy</b></code>](#space-proposals-connection-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalsOrderBy!]</b></code>](/reference/types/enums/proposals-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-proposals-connection-order-by\} 
+The method to use when ordering `Proposal`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalsConnection.<b>condition</b></code>](#space-proposals-connection-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalCondition</b></code>](/reference/types/inputs/proposal-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-proposals-connection-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposalsConnection.<b>filter</b></code>](#space-proposals-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalFilter</b></code>](/reference/types/inputs/proposal-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-proposals-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>proposals</b></code>](#proposals)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Proposal!]!</b></code>](/reference/types/objects/proposal.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#proposals\} 
+Reads and enables pagination through a set of `Proposal`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposals.<b>first</b></code>](#space-proposals-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposals-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposals.<b>offset</b></code>](#space-proposals-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-proposals-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposals.<b>orderBy</b></code>](#space-proposals-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalsOrderBy!]</b></code>](/reference/types/enums/proposals-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-proposals-order-by\} 
+The method to use when ordering `Proposal`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposals.<b>condition</b></code>](#space-proposals-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalCondition</b></code>](/reference/types/inputs/proposal-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-proposals-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.proposals.<b>filter</b></code>](#space-proposals-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalFilter</b></code>](/reference/types/inputs/proposal-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-proposals-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>editors</b></code>](#editors)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EditorsConnection!</b></code>](/reference/types/objects/editors-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#editors\} 
+Reads and enables pagination through a set of `Editor`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.editors.<b>first</b></code>](#space-editors-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-editors-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editors.<b>last</b></code>](#space-editors-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-editors-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editors.<b>offset</b></code>](#space-editors-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-editors-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editors.<b>before</b></code>](#space-editors-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-editors-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editors.<b>after</b></code>](#space-editors-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-editors-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editors.<b>orderBy</b></code>](#space-editors-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[EditorsOrderBy!]</b></code>](/reference/types/enums/editors-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-editors-order-by\} 
+The method to use when ordering `Editor`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editors.<b>condition</b></code>](#space-editors-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EditorCondition</b></code>](/reference/types/inputs/editor-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-editors-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editors.<b>filter</b></code>](#space-editors-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EditorFilter</b></code>](/reference/types/inputs/editor-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-editors-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>editorsList</b></code>](#editors-list)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Editor!]!</b></code>](/reference/types/objects/editor.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#editors-list\} 
+Reads and enables pagination through a set of `Editor`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.editorsList.<b>first</b></code>](#space-editors-list-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-editors-list-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editorsList.<b>offset</b></code>](#space-editors-list-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-editors-list-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editorsList.<b>orderBy</b></code>](#space-editors-list-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[EditorsOrderBy!]</b></code>](/reference/types/enums/editors-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-editors-list-order-by\} 
+The method to use when ordering `Editor`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editorsList.<b>condition</b></code>](#space-editors-list-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EditorCondition</b></code>](/reference/types/inputs/editor-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-editors-list-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.editorsList.<b>filter</b></code>](#space-editors-list-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EditorFilter</b></code>](/reference/types/inputs/editor-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-editors-list-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>members</b></code>](#members)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MembersConnection!</b></code>](/reference/types/objects/members-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#members\} 
+Reads and enables pagination through a set of `Member`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.members.<b>first</b></code>](#space-members-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-members-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.members.<b>last</b></code>](#space-members-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-members-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.members.<b>offset</b></code>](#space-members-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-members-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.members.<b>before</b></code>](#space-members-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-members-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.members.<b>after</b></code>](#space-members-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-members-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.members.<b>orderBy</b></code>](#space-members-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[MembersOrderBy!]</b></code>](/reference/types/enums/members-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-members-order-by\} 
+The method to use when ordering `Member`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.members.<b>condition</b></code>](#space-members-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MemberCondition</b></code>](/reference/types/inputs/member-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-members-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.members.<b>filter</b></code>](#space-members-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MemberFilter</b></code>](/reference/types/inputs/member-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-members-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>membersList</b></code>](#members-list)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Member!]!</b></code>](/reference/types/objects/member.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#members-list\} 
+Reads and enables pagination through a set of `Member`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.membersList.<b>first</b></code>](#space-members-list-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-members-list-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.membersList.<b>offset</b></code>](#space-members-list-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-members-list-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.membersList.<b>orderBy</b></code>](#space-members-list-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[MembersOrderBy!]</b></code>](/reference/types/enums/members-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-members-list-order-by\} 
+The method to use when ordering `Member`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.membersList.<b>condition</b></code>](#space-members-list-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MemberCondition</b></code>](/reference/types/inputs/member-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-members-list-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.membersList.<b>filter</b></code>](#space-members-list-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>MemberFilter</b></code>](/reference/types/inputs/member-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-members-list-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>relationsConnection</b></code>](#relations-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationsConnection!</b></code>](/reference/types/objects/relations-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations-connection\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsConnection.<b>first</b></code>](#space-relations-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsConnection.<b>last</b></code>](#space-relations-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsConnection.<b>offset</b></code>](#space-relations-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsConnection.<b>before</b></code>](#space-relations-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsConnection.<b>after</b></code>](#space-relations-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsConnection.<b>orderBy</b></code>](#space-relations-connection-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-relations-connection-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsConnection.<b>condition</b></code>](#space-relations-connection-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-connection-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsConnection.<b>filter</b></code>](#space-relations-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>relations</b></code>](#relations)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Relation!]!</b></code>](/reference/types/objects/relation.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.relations.<b>first</b></code>](#space-relations-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relations.<b>offset</b></code>](#space-relations-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relations.<b>orderBy</b></code>](#space-relations-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-relations-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relations.<b>condition</b></code>](#space-relations-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relations.<b>filter</b></code>](#space-relations-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>relationsByFromSpaceIdConnection</b></code>](#relations-by-from-space-id-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationsConnection!</b></code>](/reference/types/objects/relations-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations-by-from-space-id-connection\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceIdConnection.<b>first</b></code>](#space-relations-by-from-space-id-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-from-space-id-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceIdConnection.<b>last</b></code>](#space-relations-by-from-space-id-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-from-space-id-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceIdConnection.<b>offset</b></code>](#space-relations-by-from-space-id-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-from-space-id-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceIdConnection.<b>before</b></code>](#space-relations-by-from-space-id-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-from-space-id-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceIdConnection.<b>after</b></code>](#space-relations-by-from-space-id-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-from-space-id-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceIdConnection.<b>orderBy</b></code>](#space-relations-by-from-space-id-connection-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-relations-by-from-space-id-connection-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceIdConnection.<b>condition</b></code>](#space-relations-by-from-space-id-connection-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-by-from-space-id-connection-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceIdConnection.<b>filter</b></code>](#space-relations-by-from-space-id-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-by-from-space-id-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>relationsByFromSpaceId</b></code>](#relations-by-from-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Relation!]!</b></code>](/reference/types/objects/relation.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations-by-from-space-id\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceId.<b>first</b></code>](#space-relations-by-from-space-id-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-from-space-id-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceId.<b>offset</b></code>](#space-relations-by-from-space-id-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-from-space-id-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceId.<b>orderBy</b></code>](#space-relations-by-from-space-id-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-relations-by-from-space-id-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceId.<b>condition</b></code>](#space-relations-by-from-space-id-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-by-from-space-id-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByFromSpaceId.<b>filter</b></code>](#space-relations-by-from-space-id-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-by-from-space-id-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>relationsByToSpaceIdConnection</b></code>](#relations-by-to-space-id-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationsConnection!</b></code>](/reference/types/objects/relations-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations-by-to-space-id-connection\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceIdConnection.<b>first</b></code>](#space-relations-by-to-space-id-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-to-space-id-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceIdConnection.<b>last</b></code>](#space-relations-by-to-space-id-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-to-space-id-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceIdConnection.<b>offset</b></code>](#space-relations-by-to-space-id-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-to-space-id-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceIdConnection.<b>before</b></code>](#space-relations-by-to-space-id-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-to-space-id-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceIdConnection.<b>after</b></code>](#space-relations-by-to-space-id-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-to-space-id-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceIdConnection.<b>orderBy</b></code>](#space-relations-by-to-space-id-connection-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-relations-by-to-space-id-connection-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceIdConnection.<b>condition</b></code>](#space-relations-by-to-space-id-connection-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-by-to-space-id-connection-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceIdConnection.<b>filter</b></code>](#space-relations-by-to-space-id-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-by-to-space-id-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>relationsByToSpaceId</b></code>](#relations-by-to-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Relation!]!</b></code>](/reference/types/objects/relation.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations-by-to-space-id\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceId.<b>first</b></code>](#space-relations-by-to-space-id-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-to-space-id-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceId.<b>offset</b></code>](#space-relations-by-to-space-id-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-relations-by-to-space-id-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceId.<b>orderBy</b></code>](#space-relations-by-to-space-id-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-relations-by-to-space-id-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceId.<b>condition</b></code>](#space-relations-by-to-space-id-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-by-to-space-id-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.relationsByToSpaceId.<b>filter</b></code>](#space-relations-by-to-space-id-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-relations-by-to-space-id-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>valuesConnection</b></code>](#values-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValuesConnection!</b></code>](/reference/types/objects/values-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#values-connection\} 
+Reads and enables pagination through a set of `Value`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.valuesConnection.<b>first</b></code>](#space-values-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-values-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.valuesConnection.<b>last</b></code>](#space-values-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-values-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.valuesConnection.<b>offset</b></code>](#space-values-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-values-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.valuesConnection.<b>before</b></code>](#space-values-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-values-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.valuesConnection.<b>after</b></code>](#space-values-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-values-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.valuesConnection.<b>orderBy</b></code>](#space-values-connection-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ValuesOrderBy!]</b></code>](/reference/types/enums/values-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-values-connection-order-by\} 
+The method to use when ordering `Value`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.valuesConnection.<b>condition</b></code>](#space-values-connection-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValueCondition</b></code>](/reference/types/inputs/value-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-values-connection-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.valuesConnection.<b>filter</b></code>](#space-values-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValueFilter</b></code>](/reference/types/inputs/value-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-values-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>values</b></code>](#values)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Value!]!</b></code>](/reference/types/objects/value.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#values\} 
+Reads and enables pagination through a set of `Value`.
+##### [<code style={{ fontWeight: 'normal' }}>Space.values.<b>first</b></code>](#space-values-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-values-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.values.<b>offset</b></code>](#space-values-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-values-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.values.<b>orderBy</b></code>](#space-values-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ValuesOrderBy!]</b></code>](/reference/types/enums/values-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#space-values-order-by\} 
+The method to use when ordering `Value`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.values.<b>condition</b></code>](#space-values-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValueCondition</b></code>](/reference/types/inputs/value-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-values-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Space.values.<b>filter</b></code>](#space-values-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValueFilter</b></code>](/reference/types/inputs/value-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-values-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Space.<b>page</b></code>](#page)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> \{#page\} 
+The space's front-door entity. Convention: holds the space's Name, Description, cover image, and any displayed blocks. Equivalent to the homepage of the space.
+
+
+
+
+### Interfaces
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Node</b></code>](/reference/types/interfaces/node.mdx) <Badge class="badge badge--secondary " text="interface"/> 
+An object with a globally unique `ID`.
+
+
+
+
+### Returned By
+
+[`space`](/reference/operations/queries/space.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`spaceByNodeId`](/reference/operations/queries/space-by-node-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`spaces`](/reference/operations/queries/spaces.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`Editor`](/reference/types/objects/editor.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Entity`](/reference/types/objects/entity.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Member`](/reference/types/objects/member.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Proposal`](/reference/types/objects/proposal.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalVote`](/reference/types/objects/proposal-vote.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Relation`](/reference/types/objects/relation.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`SpacesConnection`](/reference/types/objects/spaces-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`SpacesEdge`](/reference/types/objects/spaces-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Query a Space's Metadata](/cookbook/query-space-metadata)
+- [Page + Blocks of a Space](/cookbook/page-and-blocks)
+- [DAO Governance: Members, Editors, Proposals](/cookbook/dao-governance)
+
+:::

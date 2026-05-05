@@ -1,0 +1,63 @@
+---
+id: proposal-tally-queue-filter
+title: ProposalTallyQueueFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `ProposalTallyQueue` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input ProposalTallyQueueFilter {
+  proposalId: UUIDFilter
+  queuedAt: DatetimeFilter
+  proposal: ProposalFilter
+  and: [ProposalTallyQueueFilter!]
+  or: [ProposalTallyQueueFilter!]
+  not: ProposalTallyQueueFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueueFilter.<b>proposalId</b></code>](#proposal-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal-id\} 
+Filter by the object’s `proposalId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueueFilter.<b>queuedAt</b></code>](#queued-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DatetimeFilter</b></code>](/reference/types/inputs/datetime-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#queued-at\} 
+Filter by the object’s `queuedAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueueFilter.<b>proposal</b></code>](#proposal)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalFilter</b></code>](/reference/types/inputs/proposal-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#proposal\} 
+Filter by the object’s `proposal` relation.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueueFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalTallyQueueFilter!]</b></code>](/reference/types/inputs/proposal-tally-queue-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueueFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ProposalTallyQueueFilter!]</b></code>](/reference/types/inputs/proposal-tally-queue-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalTallyQueueFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalTallyQueueFilter</b></code>](/reference/types/inputs/proposal-tally-queue-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`ProposalFilter`](/reference/types/inputs/proposal-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalTallyQueueFilter`](/reference/types/inputs/proposal-tally-queue-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`proposalTallyQueues`](/reference/operations/queries/proposal-tally-queues.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalTallyQueuesConnection`](/reference/operations/queries/proposal-tally-queues-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

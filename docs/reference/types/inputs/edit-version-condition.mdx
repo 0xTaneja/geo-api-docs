@@ -1,0 +1,69 @@
+---
+id: edit-version-condition
+title: EditVersionCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `EditVersion` object types. All fields are tested
+for equality and combined with a logical ‘and.’
+
+
+```graphql
+input EditVersionCondition {
+  editId: UUID
+  blockNumber: BigInt
+  sequence: BigInt
+  versionKey: BigInt
+  createdAt: Datetime
+  name: String
+  createdById: UUID
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionCondition.<b>editId</b></code>](#edit-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#edit-id\} 
+Checks for equality with the object’s `editId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionCondition.<b>blockNumber</b></code>](#block-number)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#block-number\} 
+Checks for equality with the object’s `blockNumber` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionCondition.<b>sequence</b></code>](#sequence)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#sequence\} 
+Checks for equality with the object’s `sequence` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionCondition.<b>versionKey</b></code>](#version-key)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#version-key\} 
+Checks for equality with the object’s `versionKey` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionCondition.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-at\} 
+Checks for equality with the object’s `createdAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionCondition.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#name\} 
+Checks for equality with the object’s `name` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersionCondition.<b>createdById</b></code>](#created-by-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-by-id\} 
+Checks for equality with the object’s `createdById` field.
+
+
+
+
+### Member Of
+
+[`editVersions`](/reference/operations/queries/edit-versions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`editVersionsConnection`](/reference/operations/queries/edit-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

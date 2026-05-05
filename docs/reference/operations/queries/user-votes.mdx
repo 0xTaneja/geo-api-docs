@@ -1,0 +1,59 @@
+---
+id: user-votes
+title: userVotes
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads a set of `UserVote`.
+
+
+```graphql
+userVotes(
+  first: Int
+  offset: Int
+  orderBy: [UserVotesOrderBy!]
+  condition: UserVoteCondition
+  filter: UserVoteFilter
+): [UserVote!]
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>userVotes.<b>first</b></code>](#first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#first\} 
+Only read the first `n` values of the set.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>userVotes.<b>offset</b></code>](#offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#offset\} 
+Skip the first `n` values.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>userVotes.<b>orderBy</b></code>](#order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[UserVotesOrderBy!]</b></code>](/reference/types/enums/user-votes-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#order-by\} 
+The method to use when ordering `UserVote`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>userVotes.<b>condition</b></code>](#condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UserVoteCondition</b></code>](/reference/types/inputs/user-vote-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>userVotes.<b>filter</b></code>](#filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UserVoteFilter</b></code>](/reference/types/inputs/user-vote-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>UserVote</b></code>](/reference/types/objects/user-vote.mdx) <Badge class="badge badge--secondary " text="object"/> 
+One user's vote record on a specific object in a specific space — what the user voted, on what, and when.

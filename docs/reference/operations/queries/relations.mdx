@@ -1,0 +1,59 @@
+---
+id: relations
+title: relations
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads a set of `Relation`.
+
+
+```graphql
+relations(
+  first: Int
+  offset: Int
+  orderBy: [RelationsOrderBy!]
+  condition: RelationCondition
+  filter: RelationFilter
+): [Relation!]
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>relations.<b>first</b></code>](#first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#first\} 
+Only read the first `n` values of the set.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>relations.<b>offset</b></code>](#offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#offset\} 
+Skip the first `n` values.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>relations.<b>orderBy</b></code>](#order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#order-by\} 
+The method to use when ordering `Relation`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>relations.<b>condition</b></code>](#condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>relations.<b>filter</b></code>](#filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Relation</b></code>](/reference/types/objects/relation.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A first-class directed edge between two entities. Relations have their own UUID, their own type (a Property entity defining the edge kind), and a fractional-index `position` for ordered collections. Unlike SQL foreign keys, relations are addressable graph entities you can query and traverse independently.

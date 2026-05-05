@@ -1,0 +1,53 @@
+---
+id: property-infos-connection
+title: PropertyInfosConnection
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A connection to a list of `PropertyInfo` values.
+
+
+```graphql
+type PropertyInfosConnection {
+  nodes: [PropertyInfo!]!
+  edges: [PropertyInfosEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfosConnection.<b>nodes</b></code>](#nodes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[PropertyInfo!]!</b></code>](/reference/types/objects/property-info.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#nodes\} 
+A list of `PropertyInfo` objects.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfosConnection.<b>edges</b></code>](#edges)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[PropertyInfosEdge!]!</b></code>](/reference/types/objects/property-infos-edge.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#edges\} 
+A list of edges which contains the `PropertyInfo` and cursor to aid in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfosConnection.<b>pageInfo</b></code>](#page-info)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>PageInfo!</b></code>](/reference/types/objects/page-info.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#page-info\} 
+Information to aid in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PropertyInfosConnection.<b>totalCount</b></code>](#total-count)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int!</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#total-count\} 
+The count of &#x002A;all&#x002A; `PropertyInfo` you could get from the connection.
+
+
+
+
+### Returned By
+
+[`propertiesConnection`](/reference/operations/queries/properties-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

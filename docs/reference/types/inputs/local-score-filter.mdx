@@ -1,0 +1,68 @@
+---
+id: local-score-filter
+title: LocalScoreFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `LocalScore` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input LocalScoreFilter {
+  entityId: UUIDFilter
+  spaceId: UUIDFilter
+  score: BigFloatFilter
+  updatedAt: DatetimeFilter
+  and: [LocalScoreFilter!]
+  or: [LocalScoreFilter!]
+  not: LocalScoreFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>LocalScoreFilter.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-id\} 
+Filter by the object’s `entityId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>LocalScoreFilter.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-id\} 
+Filter by the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>LocalScoreFilter.<b>score</b></code>](#score)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigFloatFilter</b></code>](/reference/types/inputs/big-float-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#score\} 
+Filter by the object’s `score` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>LocalScoreFilter.<b>updatedAt</b></code>](#updated-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DatetimeFilter</b></code>](/reference/types/inputs/datetime-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#updated-at\} 
+Filter by the object’s `updatedAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>LocalScoreFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[LocalScoreFilter!]</b></code>](/reference/types/inputs/local-score-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>LocalScoreFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[LocalScoreFilter!]</b></code>](/reference/types/inputs/local-score-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>LocalScoreFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>LocalScoreFilter</b></code>](/reference/types/inputs/local-score-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`LocalScoreFilter`](/reference/types/inputs/local-score-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`localScores`](/reference/operations/queries/local-scores.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`localScoresConnection`](/reference/operations/queries/local-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

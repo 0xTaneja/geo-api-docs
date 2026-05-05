@@ -1,0 +1,89 @@
+---
+id: proposal-action-condition
+title: ProposalActionCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `ProposalAction` object types. All fields are
+tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input ProposalActionCondition {
+  id: UUID
+  proposalId: UUID
+  actionType: ProposalActionType
+  targetId: UUID
+  contentUri: String
+  metadata: String
+  contentId: String
+  quorum: BigInt
+  fastThreshold: BigInt
+  slowThreshold: BigInt
+  duration: BigInt
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+Checks for equality with the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>proposalId</b></code>](#proposal-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-id\} 
+Checks for equality with the object’s `proposalId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>actionType</b></code>](#action-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionType</b></code>](/reference/types/enums/proposal-action-type.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#action-type\} 
+Checks for equality with the object’s `actionType` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>targetId</b></code>](#target-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#target-id\} 
+Checks for equality with the object’s `targetId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>contentUri</b></code>](#content-uri)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#content-uri\} 
+Checks for equality with the object’s `contentUri` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>metadata</b></code>](#metadata)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#metadata\} 
+Checks for equality with the object’s `metadata` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>contentId</b></code>](#content-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#content-id\} 
+Checks for equality with the object’s `contentId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>quorum</b></code>](#quorum)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#quorum\} 
+Checks for equality with the object’s `quorum` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>fastThreshold</b></code>](#fast-threshold)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#fast-threshold\} 
+Checks for equality with the object’s `fastThreshold` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>slowThreshold</b></code>](#slow-threshold)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#slow-threshold\} 
+Checks for equality with the object’s `slowThreshold` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalActionCondition.<b>duration</b></code>](#duration)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#duration\} 
+Checks for equality with the object’s `duration` field.
+
+
+
+
+### Member Of
+
+[`proposalActions`](/reference/operations/queries/proposal-actions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalActionsConnection`](/reference/operations/queries/proposal-actions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

@@ -1,0 +1,93 @@
+---
+id: edit-version
+title: EditVersion
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+One published edit. Each EditVersion captures a set of operations (createEntity / updateEntity / createRelation / deleteRelation / etc.) applied atomically. The graph's current state is the sum of all applied EditVersions.
+
+
+```graphql
+type EditVersion implements Node {
+  nodeId: ID!
+  editId: UUID!
+  blockNumber: BigInt!
+  sequence: BigInt!
+  versionKey: BigInt!
+  createdAt: Datetime!
+  name: String
+  createdById: UUID
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersion.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersion.<b>editId</b></code>](#edit-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#edit-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersion.<b>blockNumber</b></code>](#block-number)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#block-number\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersion.<b>sequence</b></code>](#sequence)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#sequence\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersion.<b>versionKey</b></code>](#version-key)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt!</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#version-key\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersion.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime!</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#created-at\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersion.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#name\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>EditVersion.<b>createdById</b></code>](#created-by-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#created-by-id\} 
+
+
+
+
+
+### Interfaces
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Node</b></code>](/reference/types/interfaces/node.mdx) <Badge class="badge badge--secondary " text="interface"/> 
+An object with a globally unique `ID`.
+
+
+
+
+### Returned By
+
+[`editVersion`](/reference/operations/queries/edit-version.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`editVersionByBlockNumberAndSequence`](/reference/operations/queries/edit-version-by-block-number-and-sequence.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`editVersionByNodeId`](/reference/operations/queries/edit-version-by-node-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`editVersions`](/reference/operations/queries/edit-versions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`EditVersionsConnection`](/reference/types/objects/edit-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`EditVersionsEdge`](/reference/types/objects/edit-versions-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Read an Entity's Edit History](/cookbook/edit-history)
+
+:::

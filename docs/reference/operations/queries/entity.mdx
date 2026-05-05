@@ -1,0 +1,47 @@
+---
+id: entity
+title: entity
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Read a single entity by its UUID. Returns null if no entity with that ID exists. The most common entry-point query — see the Cookbook recipe &#x002A;&#x002A;Inspect an Entity&#x002A;&#x002A; for the full read pattern.
+
+
+```graphql
+entity(
+  id: UUID!
+): Entity
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>entity.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A node in the Geo knowledge graph. Has typed values (text/integer/date/etc. attached via properties) and typed relations (directed edges to other entities). Entities are not class instances — types are tags applied via the `Types` relation, and an entity can carry multiple types simultaneously.
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Inspect an Entity](/cookbook/inspect-an-entity) — full single-entity read with values + relations
+
+:::

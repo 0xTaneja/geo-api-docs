@@ -1,0 +1,39 @@
+---
+id: edit-version
+title: editVersion
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Read a single edit version by ID. Each edit publishes a new EditVersion row.
+
+
+```graphql
+editVersion(
+  editId: UUID!
+): EditVersion
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>editVersion.<b>editId</b></code>](#edit-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#edit-id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>EditVersion</b></code>](/reference/types/objects/edit-version.mdx) <Badge class="badge badge--secondary " text="object"/> 
+One published edit. Each EditVersion captures a set of operations (createEntity / updateEntity / createRelation / deleteRelation / etc.) applied atomically. The graph's current state is the sum of all applied EditVersions.

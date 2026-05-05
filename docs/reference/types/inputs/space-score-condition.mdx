@@ -1,0 +1,49 @@
+---
+id: space-score-condition
+title: SpaceScoreCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `SpaceScore` object types. All fields are tested
+for equality and combined with a logical ‘and.’
+
+
+```graphql
+input SpaceScoreCondition {
+  spaceId: UUID
+  score: BigFloat
+  updatedAt: Datetime
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoreCondition.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+Checks for equality with the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoreCondition.<b>score</b></code>](#score)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigFloat</b></code>](/reference/types/scalars/big-float.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#score\} 
+Checks for equality with the object’s `score` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceScoreCondition.<b>updatedAt</b></code>](#updated-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Datetime</b></code>](/reference/types/scalars/datetime.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#updated-at\} 
+Checks for equality with the object’s `updatedAt` field.
+
+
+
+
+### Member Of
+
+[`spaceScores`](/reference/operations/queries/space-scores.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`spaceScoresConnection`](/reference/operations/queries/space-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

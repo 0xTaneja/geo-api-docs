@@ -1,0 +1,78 @@
+---
+id: user-vote-filter
+title: UserVoteFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `UserVote` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input UserVoteFilter {
+  userId: UUIDFilter
+  objectId: UUIDFilter
+  objectType: IntFilter
+  spaceId: UUIDFilter
+  voteType: IntFilter
+  votedAt: DatetimeFilter
+  and: [UserVoteFilter!]
+  or: [UserVoteFilter!]
+  not: UserVoteFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVoteFilter.<b>userId</b></code>](#user-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#user-id\} 
+Filter by the object’s `userId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVoteFilter.<b>objectId</b></code>](#object-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#object-id\} 
+Filter by the object’s `objectId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVoteFilter.<b>objectType</b></code>](#object-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>IntFilter</b></code>](/reference/types/inputs/int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#object-type\} 
+Filter by the object’s `objectType` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVoteFilter.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-id\} 
+Filter by the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVoteFilter.<b>voteType</b></code>](#vote-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>IntFilter</b></code>](/reference/types/inputs/int-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#vote-type\} 
+Filter by the object’s `voteType` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVoteFilter.<b>votedAt</b></code>](#voted-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>DatetimeFilter</b></code>](/reference/types/inputs/datetime-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#voted-at\} 
+Filter by the object’s `votedAt` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVoteFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[UserVoteFilter!]</b></code>](/reference/types/inputs/user-vote-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVoteFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[UserVoteFilter!]</b></code>](/reference/types/inputs/user-vote-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>UserVoteFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UserVoteFilter</b></code>](/reference/types/inputs/user-vote-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`UserVoteFilter`](/reference/types/inputs/user-vote-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`userVotes`](/reference/operations/queries/user-votes.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`userVotesConnection`](/reference/operations/queries/user-votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

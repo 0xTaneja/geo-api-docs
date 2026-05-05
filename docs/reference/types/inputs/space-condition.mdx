@@ -1,0 +1,53 @@
+---
+id: space-condition
+title: SpaceCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `Space` object types. All fields are tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input SpaceCondition {
+  id: UUID
+  type: SpaceTypes
+  address: String
+  topicId: UUID
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceCondition.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+Checks for equality with the object’s `id` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceCondition.<b>type</b></code>](#type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceTypes</b></code>](/reference/types/enums/space-types.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#type\} 
+Checks for equality with the object’s `type` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceCondition.<b>address</b></code>](#address)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#address\} 
+Checks for equality with the object’s `address` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpaceCondition.<b>topicId</b></code>](#topic-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#topic-id\} 
+Checks for equality with the object’s `topicId` field.
+
+
+
+
+### Member Of
+
+[`spaces`](/reference/operations/queries/spaces.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`spacesConnection`](/reference/operations/queries/spaces-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

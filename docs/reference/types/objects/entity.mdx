@@ -1,0 +1,511 @@
+---
+id: entity
+title: Entity
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A node in the Geo knowledge graph. Has typed values (text/integer/date/etc. attached via properties) and typed relations (directed edges to other entities). Entities are not class instances — types are tags applied via the `Types` relation, and an entity can carry multiple types simultaneously.
+
+
+```graphql
+type Entity implements Node {
+  nodeId: ID!
+  id: UUID!
+  createdAt: String!
+  createdAtBlock: String!
+  updatedAt: String!
+  updatedAtBlock: String!
+  relationsWhereEntity(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [RelationsOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): RelationsConnection!
+  relationsWhereEntityList(
+    first: Int
+    offset: Int
+    orderBy: [RelationsOrderBy!]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): [Relation!]!
+  relations(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [RelationsOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): RelationsConnection!
+  relationsList(
+    first: Int
+    offset: Int
+    orderBy: [RelationsOrderBy!]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): [Relation!]!
+  backlinks(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [RelationsOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): RelationsConnection!
+  backlinksList(
+    first: Int
+    offset: Int
+    orderBy: [RelationsOrderBy!]
+    condition: RelationCondition
+    filter: RelationFilter
+  ): [Relation!]!
+  values(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    orderBy: [ValuesOrderBy!] = [PRIMARY_KEY_ASC]
+    condition: ValueCondition
+    filter: ValueFilter
+  ): ValuesConnection!
+  valuesList(
+    first: Int
+    offset: Int
+    orderBy: [ValuesOrderBy!]
+    condition: ValueCondition
+    filter: ValueFilter
+  ): [Value!]!
+  description: String
+  name: String
+  spaceIds: [UUID]
+  spacesInConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    filter: SpaceFilter
+  ): SpacesConnection!
+  spacesIn(
+    first: Int
+    offset: Int
+    filter: SpaceFilter
+  ): [Space!]
+  typeIds: [UUID]
+  typesConnection(
+    first: Int
+    last: Int
+    offset: Int
+    before: Cursor
+    after: Cursor
+    filter: EntityFilter
+  ): EntitiesConnection!
+  types(
+    first: Int
+    offset: Int
+    filter: EntityFilter
+  ): [Entity!]
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+The entity's UUID. Stable across edits — the same entity keeps the same ID through every revision.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>createdAt</b></code>](#created-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String!</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#created-at\} 
+ISO timestamp of the first edit that created this entity (string).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>createdAtBlock</b></code>](#created-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String!</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#created-at-block\} 
+Chain block number of the first edit that created this entity (string).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>updatedAt</b></code>](#updated-at)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String!</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#updated-at\} 
+ISO timestamp of the most recent edit that touched this entity.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>updatedAtBlock</b></code>](#updated-at-block)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String!</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#updated-at-block\} 
+Chain block number of the most recent edit that touched this entity.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>relationsWhereEntity</b></code>](#relations-where-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationsConnection!</b></code>](/reference/types/objects/relations-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations-where-entity\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntity.<b>first</b></code>](#entity-relations-where-entity-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-where-entity-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntity.<b>last</b></code>](#entity-relations-where-entity-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-where-entity-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntity.<b>offset</b></code>](#entity-relations-where-entity-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-where-entity-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntity.<b>before</b></code>](#entity-relations-where-entity-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-where-entity-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntity.<b>after</b></code>](#entity-relations-where-entity-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-where-entity-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntity.<b>orderBy</b></code>](#entity-relations-where-entity-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#entity-relations-where-entity-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntity.<b>condition</b></code>](#entity-relations-where-entity-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-relations-where-entity-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntity.<b>filter</b></code>](#entity-relations-where-entity-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-relations-where-entity-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>relationsWhereEntityList</b></code>](#relations-where-entity-list)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Relation!]!</b></code>](/reference/types/objects/relation.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations-where-entity-list\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntityList.<b>first</b></code>](#entity-relations-where-entity-list-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-where-entity-list-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntityList.<b>offset</b></code>](#entity-relations-where-entity-list-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-where-entity-list-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntityList.<b>orderBy</b></code>](#entity-relations-where-entity-list-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#entity-relations-where-entity-list-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntityList.<b>condition</b></code>](#entity-relations-where-entity-list-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-relations-where-entity-list-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsWhereEntityList.<b>filter</b></code>](#entity-relations-where-entity-list-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-relations-where-entity-list-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>relations</b></code>](#relations)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationsConnection!</b></code>](/reference/types/objects/relations-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relations.<b>first</b></code>](#entity-relations-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relations.<b>last</b></code>](#entity-relations-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relations.<b>offset</b></code>](#entity-relations-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relations.<b>before</b></code>](#entity-relations-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relations.<b>after</b></code>](#entity-relations-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relations.<b>orderBy</b></code>](#entity-relations-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#entity-relations-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relations.<b>condition</b></code>](#entity-relations-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-relations-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relations.<b>filter</b></code>](#entity-relations-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-relations-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>relationsList</b></code>](#relations-list)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Relation!]!</b></code>](/reference/types/objects/relation.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#relations-list\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsList.<b>first</b></code>](#entity-relations-list-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-list-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsList.<b>offset</b></code>](#entity-relations-list-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-relations-list-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsList.<b>orderBy</b></code>](#entity-relations-list-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#entity-relations-list-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsList.<b>condition</b></code>](#entity-relations-list-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-relations-list-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.relationsList.<b>filter</b></code>](#entity-relations-list-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-relations-list-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>backlinks</b></code>](#backlinks)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationsConnection!</b></code>](/reference/types/objects/relations-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#backlinks\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinks.<b>first</b></code>](#entity-backlinks-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-backlinks-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinks.<b>last</b></code>](#entity-backlinks-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-backlinks-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinks.<b>offset</b></code>](#entity-backlinks-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-backlinks-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinks.<b>before</b></code>](#entity-backlinks-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-backlinks-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinks.<b>after</b></code>](#entity-backlinks-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-backlinks-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinks.<b>orderBy</b></code>](#entity-backlinks-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#entity-backlinks-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinks.<b>condition</b></code>](#entity-backlinks-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-backlinks-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinks.<b>filter</b></code>](#entity-backlinks-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-backlinks-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>backlinksList</b></code>](#backlinks-list)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Relation!]!</b></code>](/reference/types/objects/relation.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#backlinks-list\} 
+Reads and enables pagination through a set of `Relation`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinksList.<b>first</b></code>](#entity-backlinks-list-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-backlinks-list-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinksList.<b>offset</b></code>](#entity-backlinks-list-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-backlinks-list-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinksList.<b>orderBy</b></code>](#entity-backlinks-list-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[RelationsOrderBy!]</b></code>](/reference/types/enums/relations-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#entity-backlinks-list-order-by\} 
+The method to use when ordering `Relation`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinksList.<b>condition</b></code>](#entity-backlinks-list-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationCondition</b></code>](/reference/types/inputs/relation-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-backlinks-list-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.backlinksList.<b>filter</b></code>](#entity-backlinks-list-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>RelationFilter</b></code>](/reference/types/inputs/relation-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-backlinks-list-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>values</b></code>](#values)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValuesConnection!</b></code>](/reference/types/objects/values-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#values\} 
+Reads and enables pagination through a set of `Value`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.values.<b>first</b></code>](#entity-values-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-values-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.values.<b>last</b></code>](#entity-values-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-values-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.values.<b>offset</b></code>](#entity-values-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-values-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.values.<b>before</b></code>](#entity-values-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-values-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.values.<b>after</b></code>](#entity-values-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-values-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.values.<b>orderBy</b></code>](#entity-values-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ValuesOrderBy!]</b></code>](/reference/types/enums/values-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#entity-values-order-by\} 
+The method to use when ordering `Value`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.values.<b>condition</b></code>](#entity-values-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValueCondition</b></code>](/reference/types/inputs/value-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-values-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.values.<b>filter</b></code>](#entity-values-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValueFilter</b></code>](/reference/types/inputs/value-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-values-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>valuesList</b></code>](#values-list)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Value!]!</b></code>](/reference/types/objects/value.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#values-list\} 
+Reads and enables pagination through a set of `Value`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.valuesList.<b>first</b></code>](#entity-values-list-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-values-list-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.valuesList.<b>offset</b></code>](#entity-values-list-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-values-list-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.valuesList.<b>orderBy</b></code>](#entity-values-list-order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[ValuesOrderBy!]</b></code>](/reference/types/enums/values-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#entity-values-list-order-by\} 
+The method to use when ordering `Value`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.valuesList.<b>condition</b></code>](#entity-values-list-condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValueCondition</b></code>](/reference/types/inputs/value-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-values-list-condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.valuesList.<b>filter</b></code>](#entity-values-list-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ValueFilter</b></code>](/reference/types/inputs/value-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-values-list-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>description</b></code>](#description)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#description\} 
+Convenience accessor: the latest text value on the Description property (`9b1f76ff9711404c861e59dc3fa7d037`). May be null.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>name</b></code>](#name)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#name\} 
+Convenience accessor: the latest text value on the Name property (`a126ca530c8e48d5b88882c734c38935`). May be null if no Name has been set. The same data is also accessible via `values` filtered by that property ID.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>spaceIds</b></code>](#space-ids)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[UUID]</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="scalar"/> \{#space-ids\} 
+Every space ID that has published values or relations on this entity. An entity can exist in multiple spaces simultaneously.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>spacesInConnection</b></code>](#spaces-in-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpacesConnection!</b></code>](/reference/types/objects/spaces-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#spaces-in-connection\} 
+Reads and enables pagination through a set of `Space`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.spacesInConnection.<b>first</b></code>](#entity-spaces-in-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-spaces-in-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.spacesInConnection.<b>last</b></code>](#entity-spaces-in-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-spaces-in-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.spacesInConnection.<b>offset</b></code>](#entity-spaces-in-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-spaces-in-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.spacesInConnection.<b>before</b></code>](#entity-spaces-in-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-spaces-in-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.spacesInConnection.<b>after</b></code>](#entity-spaces-in-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-spaces-in-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.spacesInConnection.<b>filter</b></code>](#entity-spaces-in-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-spaces-in-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>spacesIn</b></code>](#spaces-in)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Space!]</b></code>](/reference/types/objects/space.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="object"/> \{#spaces-in\} 
+Reads and enables pagination through a set of `Space`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.spacesIn.<b>first</b></code>](#entity-spaces-in-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-spaces-in-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.spacesIn.<b>offset</b></code>](#entity-spaces-in-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-spaces-in-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.spacesIn.<b>filter</b></code>](#entity-spaces-in-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SpaceFilter</b></code>](/reference/types/inputs/space-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-spaces-in-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>typeIds</b></code>](#type-ids)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[UUID]</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="scalar"/> \{#type-ids\} 
+Every type ID this entity is tagged with via a `Types` relation. An entity can have multiple types — Project + Open Source, for example.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>typesConnection</b></code>](#types-connection)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntitiesConnection!</b></code>](/reference/types/objects/entities-connection.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#types-connection\} 
+Reads and enables pagination through a set of `Entity`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.typesConnection.<b>first</b></code>](#entity-types-connection-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-types-connection-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.typesConnection.<b>last</b></code>](#entity-types-connection-last)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-types-connection-last\} 
+Only read the last `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.typesConnection.<b>offset</b></code>](#entity-types-connection-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-types-connection-offset\} 
+Skip the first `n` values from our `after` cursor, an alternative to cursor
+based pagination. May not be used with `last`.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.typesConnection.<b>before</b></code>](#entity-types-connection-before)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-types-connection-before\} 
+Read all values in the set before (above) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.typesConnection.<b>after</b></code>](#entity-types-connection-after)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-types-connection-after\} 
+Read all values in the set after (below) this cursor.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.typesConnection.<b>filter</b></code>](#entity-types-connection-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-types-connection-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Entity.<b>types</b></code>](#types)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[Entity!]</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="object"/> \{#types\} 
+Reads and enables pagination through a set of `Entity`.
+##### [<code style={{ fontWeight: 'normal' }}>Entity.types.<b>first</b></code>](#entity-types-first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-types-first\} 
+Only read the first `n` values of the set.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.types.<b>offset</b></code>](#entity-types-offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#entity-types-offset\} 
+Skip the first `n` values.
+
+
+##### [<code style={{ fontWeight: 'normal' }}>Entity.types.<b>filter</b></code>](#entity-types-filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#entity-types-filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+
+
+### Interfaces
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Node</b></code>](/reference/types/interfaces/node.mdx) <Badge class="badge badge--secondary " text="interface"/> 
+An object with a globally unique `ID`.
+
+
+
+
+### Returned By
+
+[`entities`](/reference/operations/queries/entities.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`entitiesOrderedByProperty`](/reference/operations/queries/entities-ordered-by-property.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`entity`](/reference/operations/queries/entity.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`entityByNodeId`](/reference/operations/queries/entity-by-node-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`search`](/reference/operations/queries/search.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`type`](/reference/operations/queries/type.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`typesList`](/reference/operations/queries/types-list.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`EntitiesConnection`](/reference/types/objects/entities-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`EntitiesEdge`](/reference/types/objects/entities-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Entity`](/reference/types/objects/entity.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Relation`](/reference/types/objects/relation.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Space`](/reference/types/objects/space.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Value`](/reference/types/objects/value.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Inspect an Entity](/cookbook/inspect-an-entity)
+- [List Entities of a Type in a Space](/cookbook/list-entities-of-type)
+- [Find Entities by Name](/cookbook/find-by-name)
+- [Multi-Hop Traversal](/cookbook/multi-hop-traversal) — walk multiple edges in one query
+- [Get All Properties of a Type](/cookbook/type-properties) — schema discovery via the Type entity's Properties relation
+
+:::

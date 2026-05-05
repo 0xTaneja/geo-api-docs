@@ -1,0 +1,227 @@
+---
+id: string-filter
+title: StringFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against String fields. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input StringFilter {
+  isNull: Boolean
+  is: String
+  isNot: String
+  distinctFrom: String
+  notDistinctFrom: String
+  in: [String!]
+  notIn: [String!]
+  lessThan: String
+  lessThanOrEqualTo: String
+  greaterThan: String
+  greaterThanOrEqualTo: String
+  includes: String
+  notIncludes: String
+  includesInsensitive: String
+  notIncludesInsensitive: String
+  startsWith: String
+  notStartsWith: String
+  startsWithInsensitive: String
+  notStartsWithInsensitive: String
+  endsWith: String
+  notEndsWith: String
+  endsWithInsensitive: String
+  notEndsWithInsensitive: String
+  like: String
+  notLike: String
+  likeInsensitive: String
+  notLikeInsensitive: String
+  isInsensitive: String
+  isNotInsensitive: String
+  distinctFromInsensitive: String
+  notDistinctFromInsensitive: String
+  inInsensitive: [String!]
+  notInInsensitive: [String!]
+  lessThanInsensitive: String
+  lessThanOrEqualToInsensitive: String
+  greaterThanInsensitive: String
+  greaterThanOrEqualToInsensitive: String
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>isNull</b></code>](#is-null)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#is-null\} 
+Is null (if `true` is specified) or is not null (if `false` is specified).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>is</b></code>](#is)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#is\} 
+Equal to the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>isNot</b></code>](#is-not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#is-not\} 
+Not equal to the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>distinctFrom</b></code>](#distinct-from)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#distinct-from\} 
+Not equal to the specified value, treating null like an ordinary value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notDistinctFrom</b></code>](#not-distinct-from)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-distinct-from\} 
+Equal to the specified value, treating null like an ordinary value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>in</b></code>](#in)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[String!]</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="scalar"/> \{#in\} 
+Included in the specified list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notIn</b></code>](#not-in)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[String!]</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="scalar"/> \{#not-in\} 
+Not included in the specified list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>lessThan</b></code>](#less-than)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#less-than\} 
+Less than the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>lessThanOrEqualTo</b></code>](#less-than-or-equal-to)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#less-than-or-equal-to\} 
+Less than or equal to the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>greaterThan</b></code>](#greater-than)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#greater-than\} 
+Greater than the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>greaterThanOrEqualTo</b></code>](#greater-than-or-equal-to)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#greater-than-or-equal-to\} 
+Greater than or equal to the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>includes</b></code>](#includes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#includes\} 
+Contains the specified string (case-sensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notIncludes</b></code>](#not-includes)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-includes\} 
+Does not contain the specified string (case-sensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>includesInsensitive</b></code>](#includes-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#includes-insensitive\} 
+Contains the specified string (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notIncludesInsensitive</b></code>](#not-includes-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-includes-insensitive\} 
+Does not contain the specified string (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>startsWith</b></code>](#starts-with)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#starts-with\} 
+Starts with the specified string (case-sensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notStartsWith</b></code>](#not-starts-with)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-starts-with\} 
+Does not start with the specified string (case-sensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>startsWithInsensitive</b></code>](#starts-with-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#starts-with-insensitive\} 
+Starts with the specified string (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notStartsWithInsensitive</b></code>](#not-starts-with-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-starts-with-insensitive\} 
+Does not start with the specified string (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>endsWith</b></code>](#ends-with)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#ends-with\} 
+Ends with the specified string (case-sensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notEndsWith</b></code>](#not-ends-with)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-ends-with\} 
+Does not end with the specified string (case-sensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>endsWithInsensitive</b></code>](#ends-with-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#ends-with-insensitive\} 
+Ends with the specified string (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notEndsWithInsensitive</b></code>](#not-ends-with-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-ends-with-insensitive\} 
+Does not end with the specified string (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>like</b></code>](#like)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#like\} 
+Matches the specified pattern (case-sensitive). An underscore (&#x005F;) matches any single character; a percent sign (%) matches any sequence of zero or more characters.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notLike</b></code>](#not-like)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-like\} 
+Does not match the specified pattern (case-sensitive). An underscore (&#x005F;) matches any single character; a percent sign (%) matches any sequence of zero or more characters.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>likeInsensitive</b></code>](#like-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#like-insensitive\} 
+Matches the specified pattern (case-insensitive). An underscore (&#x005F;) matches any single character; a percent sign (%) matches any sequence of zero or more characters.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notLikeInsensitive</b></code>](#not-like-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-like-insensitive\} 
+Does not match the specified pattern (case-insensitive). An underscore (&#x005F;) matches any single character; a percent sign (%) matches any sequence of zero or more characters.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>isInsensitive</b></code>](#is-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#is-insensitive\} 
+Equal to the specified value (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>isNotInsensitive</b></code>](#is-not-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#is-not-insensitive\} 
+Not equal to the specified value (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>distinctFromInsensitive</b></code>](#distinct-from-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#distinct-from-insensitive\} 
+Not equal to the specified value, treating null like an ordinary value (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notDistinctFromInsensitive</b></code>](#not-distinct-from-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#not-distinct-from-insensitive\} 
+Equal to the specified value, treating null like an ordinary value (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>inInsensitive</b></code>](#in-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[String!]</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="scalar"/> \{#in-insensitive\} 
+Included in the specified list (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>notInInsensitive</b></code>](#not-in-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[String!]</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="scalar"/> \{#not-in-insensitive\} 
+Not included in the specified list (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>lessThanInsensitive</b></code>](#less-than-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#less-than-insensitive\} 
+Less than the specified value (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>lessThanOrEqualToInsensitive</b></code>](#less-than-or-equal-to-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#less-than-or-equal-to-insensitive\} 
+Less than or equal to the specified value (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>greaterThanInsensitive</b></code>](#greater-than-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#greater-than-insensitive\} 
+Greater than the specified value (case-insensitive).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>StringFilter.<b>greaterThanOrEqualToInsensitive</b></code>](#greater-than-or-equal-to-insensitive)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#greater-than-or-equal-to-insensitive\} 
+Greater than or equal to the specified value (case-insensitive).
+
+
+
+
+### Member Of
+
+[`EditVersionFilter`](/reference/types/inputs/edit-version-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`EntityFilter`](/reference/types/inputs/entity-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`MetaFilter`](/reference/types/inputs/meta-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`PropertyInfoFilter`](/reference/types/inputs/property-info-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalActionFilter`](/reference/types/inputs/proposal-action-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalFilter`](/reference/types/inputs/proposal-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ProposalVoteFilter`](/reference/types/inputs/proposal-vote-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`RelationFilter`](/reference/types/inputs/relation-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`RelationVersionFilter`](/reference/types/inputs/relation-version-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SpaceFilter`](/reference/types/inputs/space-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ValueFilter`](/reference/types/inputs/value-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`ValueVersionFilter`](/reference/types/inputs/value-version-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Find Entities by Name](/cookbook/find-by-name) — operators like is/like/includesInsensitive shown in context
+- [Bulk Lookup by Name List](/cookbook/bulk-name-lookup) — the 'in' operator
+
+:::

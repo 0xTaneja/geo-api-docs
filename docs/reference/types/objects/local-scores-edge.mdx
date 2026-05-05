@@ -1,0 +1,43 @@
+---
+id: local-scores-edge
+title: LocalScoresEdge
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A `LocalScore` edge in the connection.
+
+
+```graphql
+type LocalScoresEdge {
+  cursor: Cursor
+  node: LocalScore!
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>LocalScoresEdge.<b>cursor</b></code>](#cursor)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#cursor\} 
+A cursor for use in pagination.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>LocalScoresEdge.<b>node</b></code>](#node)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>LocalScore!</b></code>](/reference/types/objects/local-score.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="object"/> \{#node\} 
+The `LocalScore` at the end of the edge.
+
+
+
+
+### Member Of
+
+[`LocalScoresConnection`](/reference/types/objects/local-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

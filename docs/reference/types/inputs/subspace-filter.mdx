@@ -1,0 +1,58 @@
+---
+id: subspace-filter
+title: SubspaceFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against `Subspace` object types. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input SubspaceFilter {
+  parentSpaceId: UUIDFilter
+  childSpaceId: UUIDFilter
+  and: [SubspaceFilter!]
+  or: [SubspaceFilter!]
+  not: SubspaceFilter
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspaceFilter.<b>parentSpaceId</b></code>](#parent-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#parent-space-id\} 
+Filter by the object’s `parentSpaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspaceFilter.<b>childSpaceId</b></code>](#child-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#child-space-id\} 
+Filter by the object’s `childSpaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspaceFilter.<b>and</b></code>](#and)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[SubspaceFilter!]</b></code>](/reference/types/inputs/subspace-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#and\} 
+Checks for all expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspaceFilter.<b>or</b></code>](#or)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[SubspaceFilter!]</b></code>](/reference/types/inputs/subspace-filter.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="input"/> \{#or\} 
+Checks for any expressions in this list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SubspaceFilter.<b>not</b></code>](#not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>SubspaceFilter</b></code>](/reference/types/inputs/subspace-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#not\} 
+Negates the expression.
+
+
+
+
+### Member Of
+
+[`SubspaceFilter`](/reference/types/inputs/subspace-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`subspaces`](/reference/operations/queries/subspaces.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`subspacesConnection`](/reference/operations/queries/subspaces-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

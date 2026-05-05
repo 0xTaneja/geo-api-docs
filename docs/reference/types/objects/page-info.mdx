@@ -1,0 +1,53 @@
+---
+id: page-info
+title: PageInfo
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Information about pagination in a connection.
+
+
+```graphql
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: Cursor
+  endCursor: Cursor
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>PageInfo.<b>hasNextPage</b></code>](#has-next-page)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean!</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#has-next-page\} 
+When paginating forwards, are there more items?
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PageInfo.<b>hasPreviousPage</b></code>](#has-previous-page)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean!</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#has-previous-page\} 
+When paginating backwards, are there more items?
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PageInfo.<b>startCursor</b></code>](#start-cursor)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#start-cursor\} 
+When paginating backwards, the cursor to continue.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>PageInfo.<b>endCursor</b></code>](#end-cursor)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Cursor</b></code>](/reference/types/scalars/cursor.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#end-cursor\} 
+When paginating forwards, the cursor to continue.
+
+
+
+
+### Member Of
+
+[`EditorsConnection`](/reference/types/objects/editors-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`EditVersionsConnection`](/reference/types/objects/edit-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`EntitiesConnection`](/reference/types/objects/entities-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`GlobalScoresConnection`](/reference/types/objects/global-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`LocalScoresConnection`](/reference/types/objects/local-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`MembersConnection`](/reference/types/objects/members-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`MetasConnection`](/reference/types/objects/metas-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`PropertyInfosConnection`](/reference/types/objects/property-infos-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalActionsConnection`](/reference/types/objects/proposal-actions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalsConnection`](/reference/types/objects/proposals-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalTallyQueuesConnection`](/reference/types/objects/proposal-tally-queues-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalVotesConnection`](/reference/types/objects/proposal-votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`RelationsConnection`](/reference/types/objects/relations-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`RelationVersionsConnection`](/reference/types/objects/relation-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`SpacesConnection`](/reference/types/objects/spaces-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`SpaceScoresConnection`](/reference/types/objects/space-scores-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`SubspacesConnection`](/reference/types/objects/subspaces-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`UserVotesConnection`](/reference/types/objects/user-votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValuesConnection`](/reference/types/objects/values-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ValueVersionsConnection`](/reference/types/objects/value-versions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`VotesConnection`](/reference/types/objects/votes-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`VotesCountsConnection`](/reference/types/objects/votes-counts-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

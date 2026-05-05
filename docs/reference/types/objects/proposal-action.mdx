@@ -1,0 +1,110 @@
+---
+id: proposal-action
+title: ProposalAction
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+One chain-side action (membership add, membership remove, edit publish, etc.) bundled inside a proposal's execution payload.
+
+
+```graphql
+type ProposalAction implements Node {
+  nodeId: ID!
+  id: UUID!
+  proposalId: UUID!
+  actionType: ProposalActionType!
+  targetId: UUID
+  contentUri: String
+  metadata: String
+  contentId: String
+  quorum: BigInt
+  fastThreshold: BigInt
+  slowThreshold: BigInt
+  duration: BigInt
+  proposal: Proposal
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>proposalId</b></code>](#proposal-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#proposal-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>actionType</b></code>](#action-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ProposalActionType!</b></code>](/reference/types/enums/proposal-action-type.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="enum"/> \{#action-type\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>targetId</b></code>](#target-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#target-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>contentUri</b></code>](#content-uri)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#content-uri\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>metadata</b></code>](#metadata)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#metadata\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>contentId</b></code>](#content-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#content-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>quorum</b></code>](#quorum)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#quorum\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>fastThreshold</b></code>](#fast-threshold)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#fast-threshold\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>slowThreshold</b></code>](#slow-threshold)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#slow-threshold\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>duration</b></code>](#duration)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>BigInt</b></code>](/reference/types/scalars/big-int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#duration\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>ProposalAction.<b>proposal</b></code>](#proposal)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Proposal</b></code>](/reference/types/objects/proposal.mdx) <Badge class="badge badge--secondary " text="object"/> \{#proposal\} 
+Reads a single `Proposal` that is related to this `ProposalAction`.
+
+
+
+
+### Interfaces
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Node</b></code>](/reference/types/interfaces/node.mdx) <Badge class="badge badge--secondary " text="interface"/> 
+An object with a globally unique `ID`.
+
+
+
+
+### Returned By
+
+[`proposalAction`](/reference/operations/queries/proposal-action.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalActionByNodeId`](/reference/operations/queries/proposal-action-by-node-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`proposalActions`](/reference/operations/queries/proposal-actions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`Proposal`](/reference/types/objects/proposal.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalActionsConnection`](/reference/types/objects/proposal-actions-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ProposalActionsEdge`](/reference/types/objects/proposal-actions-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

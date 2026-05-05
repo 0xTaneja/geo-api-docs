@@ -1,0 +1,54 @@
+---
+id: user-vote-by-user-id-and-object-id-and-object-type-and-space-id
+title: userVoteByUserIdAndObjectIdAndObjectTypeAndSpaceId
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Look up the specific user-vote record for one user against one object in one space. Use this when checking whether a given user has already voted on something.
+
+
+```graphql
+userVoteByUserIdAndObjectIdAndObjectTypeAndSpaceId(
+  userId: UUID!
+  objectId: UUID!
+  objectType: Int!
+  spaceId: UUID!
+): UserVote
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>userVoteByUserIdAndObjectIdAndObjectTypeAndSpaceId.<b>userId</b></code>](#user-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#user-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>userVoteByUserIdAndObjectIdAndObjectTypeAndSpaceId.<b>objectId</b></code>](#object-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#object-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>userVoteByUserIdAndObjectIdAndObjectTypeAndSpaceId.<b>objectType</b></code>](#object-type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int!</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#object-type\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>userVoteByUserIdAndObjectIdAndObjectTypeAndSpaceId.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>UserVote</b></code>](/reference/types/objects/user-vote.mdx) <Badge class="badge badge--secondary " text="object"/> 
+One user's vote record on a specific object in a specific space — what the user voted, on what, and when.

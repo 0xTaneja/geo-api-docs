@@ -1,0 +1,90 @@
+---
+id: entities
+title: entities
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Reads a set of `Entity`.
+
+
+```graphql
+entities(
+  first: Int
+  offset: Int
+  orderBy: [EntitiesOrderBy!]
+  condition: EntityCondition
+  filter: EntityFilter
+  spaceId: UUID
+  spaceIds: UUIDFilter
+  typeId: UUID
+  typeIds: UUIDFilter
+): [Entity!]
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>entities.<b>first</b></code>](#first)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#first\} 
+Only read the first `n` values of the set.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entities.<b>offset</b></code>](#offset)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Int</b></code>](/reference/types/scalars/int.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#offset\} 
+Skip the first `n` values.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entities.<b>orderBy</b></code>](#order-by)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[EntitiesOrderBy!]</b></code>](/reference/types/enums/entities-order-by.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#order-by\} 
+The method to use when ordering `Entity`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entities.<b>condition</b></code>](#condition)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityCondition</b></code>](/reference/types/inputs/entity-condition.mdx) <Badge class="badge badge--secondary " text="input"/> \{#condition\} 
+A condition to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entities.<b>filter</b></code>](#filter)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>EntityFilter</b></code>](/reference/types/inputs/entity-filter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#filter\} 
+A filter to be used in determining which values should be returned by the collection.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entities.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+Filter entities that have data in this space (efficient indexed lookup)
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entities.<b>spaceIds</b></code>](#space-ids)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#space-ids\} 
+Filter entities by space with operators (in, notIn, is, isNot, etc.)
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entities.<b>typeId</b></code>](#type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#type-id\} 
+Filter entities that have this type (efficient indexed lookup)
+
+
+#### [<code style={{ fontWeight: 'normal' }}>entities.<b>typeIds</b></code>](#type-ids)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUIDFilter</b></code>](/reference/types/inputs/uuidfilter.mdx) <Badge class="badge badge--secondary " text="input"/> \{#type-ids\} 
+Filter entities by type with operators (in, notIn, is, isNot, etc.)
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A node in the Geo knowledge graph. Has typed values (text/integer/date/etc. attached via properties) and typed relations (directed edges to other entities). Entities are not class instances — types are tags applied via the `Types` relation, and an entity can carry multiple types simultaneously.
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [List Entities of a Type in a Space](/cookbook/list-entities-of-type)
+- [Filter Entities by Relation](/cookbook/filter-by-relation)
+- [Bulk Lookup by Name List](/cookbook/bulk-name-lookup) — `name: in: [...]` — many names → many IDs in one round-trip
+- [Search Scoped to a Single Space](/cookbook/scoped-search)
+
+:::

@@ -1,0 +1,160 @@
+---
+id: relation
+title: Relation
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A first-class directed edge between two entities. Relations have their own UUID, their own type (a Property entity defining the edge kind), and a fractional-index `position` for ordered collections. Unlike SQL foreign keys, relations are addressable graph entities you can query and traverse independently.
+
+
+```graphql
+type Relation implements Node {
+  nodeId: ID!
+  id: UUID!
+  entityId: UUID!
+  typeId: UUID!
+  fromEntityId: UUID!
+  fromSpaceId: UUID
+  fromVersionId: UUID
+  toEntityId: UUID!
+  toSpaceId: UUID
+  toVersionId: UUID
+  position: String
+  spaceId: UUID!
+  verified: Boolean
+  typeEntity: Entity
+  entity: Entity
+  fromEntity: Entity
+  toEntity: Entity
+  space: Space
+  fromSpace: Space
+  toSpace: Space
+  type: PropertyInfo
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>nodeId</b></code>](#node-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>ID!</b></code>](/reference/types/scalars/id.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#node-id\} 
+A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+The relation's UUID. Use this to delete or update a specific edge — relations are addressable independently from their endpoints.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>entityId</b></code>](#entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#entity-id\} 
+The relation's identity entity ID — equal to `id` (every relation is also an entity, so it has its own entity row).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>typeId</b></code>](#type-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#type-id\} 
+The Property entity ID that defines what kind of edge this is — e.g., the Authors property ID, the Types property ID, the Topics property ID.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>fromEntityId</b></code>](#from-entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#from-entity-id\} 
+Source entity (the edge starts here).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>fromSpaceId</b></code>](#from-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#from-space-id\} 
+The space context of the from-side. Same logical relation can exist in multiple spaces.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>fromVersionId</b></code>](#from-version-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#from-version-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>toEntityId</b></code>](#to-entity-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#to-entity-id\} 
+Target entity (the edge ends here).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>toSpaceId</b></code>](#to-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#to-space-id\} 
+The space context of the to-side.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>toVersionId</b></code>](#to-version-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#to-version-id\} 
+
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>position</b></code>](#position)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#position\} 
+Fractional-index ordering string. Used by ordered collections like Blocks so consumers can render relations in a stable order. See `Position.generateBetween` in the SDK for generating these.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+The space the relation was published in.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>verified</b></code>](#verified)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#verified\} 
+Whether this relation has been signed-off in a verification flow. Most relations are unverified.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>typeEntity</b></code>](#type-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> \{#type-entity\} 
+Reads a single `Entity` that is related to this `Relation`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>entity</b></code>](#entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> \{#entity\} 
+Reads a single `Entity` that is related to this `Relation`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>fromEntity</b></code>](#from-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> \{#from-entity\} 
+Reads a single `Entity` that is related to this `Relation`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>toEntity</b></code>](#to-entity)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Entity</b></code>](/reference/types/objects/entity.mdx) <Badge class="badge badge--secondary " text="object"/> \{#to-entity\} 
+Reads a single `Entity` that is related to this `Relation`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>space</b></code>](#space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Space</b></code>](/reference/types/objects/space.mdx) <Badge class="badge badge--secondary " text="object"/> \{#space\} 
+Reads a single `Space` that is related to this `Relation`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>fromSpace</b></code>](#from-space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Space</b></code>](/reference/types/objects/space.mdx) <Badge class="badge badge--secondary " text="object"/> \{#from-space\} 
+Reads a single `Space` that is related to this `Relation`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>toSpace</b></code>](#to-space)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Space</b></code>](/reference/types/objects/space.mdx) <Badge class="badge badge--secondary " text="object"/> \{#to-space\} 
+Reads a single `Space` that is related to this `Relation`.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>Relation.<b>type</b></code>](#type)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>PropertyInfo</b></code>](/reference/types/objects/property-info.mdx) <Badge class="badge badge--secondary " text="object"/> \{#type\} 
+PropertyInfo for this relation's type. Lighter than the full type entity.
+
+
+
+
+### Interfaces
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Node</b></code>](/reference/types/interfaces/node.mdx) <Badge class="badge badge--secondary " text="interface"/> 
+An object with a globally unique `ID`.
+
+
+
+
+### Returned By
+
+[`relation`](/reference/operations/queries/relation.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`relationByNodeId`](/reference/operations/queries/relation-by-node-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`relations`](/reference/operations/queries/relations.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`Entity`](/reference/types/objects/entity.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`RelationsConnection`](/reference/types/objects/relations-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`RelationsEdge`](/reference/types/objects/relations-edge.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Space`](/reference/types/objects/space.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Traverse Relations (Outbound + Backlinks)](/cookbook/traverse-relations)
+- [Filter Entities by Relation](/cookbook/filter-by-relation)
+- [Multi-Hop Traversal](/cookbook/multi-hop-traversal)
+
+:::

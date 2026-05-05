@@ -1,0 +1,39 @@
+---
+id: meta
+title: meta
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Read a single meta record by ID. The meta table holds index-internal metadata about the schema.
+
+
+```graphql
+meta(
+  id: String!
+): Meta
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>meta.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>String!</b></code>](/reference/types/scalars/string.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Meta</b></code>](/reference/types/objects/meta.mdx) <Badge class="badge badge--secondary " text="object"/> 
+Internal metadata about the index — schema versions, last-block-processed, etc. Most users don't need to query this.

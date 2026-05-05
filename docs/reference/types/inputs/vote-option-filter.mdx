@@ -1,0 +1,88 @@
+---
+id: vote-option-filter
+title: VoteOptionFilter
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A filter to be used against VoteOption fields. All fields are combined with a logical ‘and.’
+
+
+```graphql
+input VoteOptionFilter {
+  isNull: Boolean
+  is: VoteOption
+  isNot: VoteOption
+  distinctFrom: VoteOption
+  notDistinctFrom: VoteOption
+  in: [VoteOption!]
+  notIn: [VoteOption!]
+  lessThan: VoteOption
+  lessThanOrEqualTo: VoteOption
+  greaterThan: VoteOption
+  greaterThanOrEqualTo: VoteOption
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>isNull</b></code>](#is-null)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>Boolean</b></code>](/reference/types/scalars/boolean.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#is-null\} 
+Is null (if `true` is specified) or is not null (if `false` is specified).
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>is</b></code>](#is)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VoteOption</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#is\} 
+Equal to the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>isNot</b></code>](#is-not)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VoteOption</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#is-not\} 
+Not equal to the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>distinctFrom</b></code>](#distinct-from)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VoteOption</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#distinct-from\} 
+Not equal to the specified value, treating null like an ordinary value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>notDistinctFrom</b></code>](#not-distinct-from)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VoteOption</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#not-distinct-from\} 
+Equal to the specified value, treating null like an ordinary value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>in</b></code>](#in)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[VoteOption!]</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#in\} 
+Included in the specified list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>notIn</b></code>](#not-in)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>[VoteOption!]</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="list"/> <Badge class="badge badge--secondary " text="enum"/> \{#not-in\} 
+Not included in the specified list.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>lessThan</b></code>](#less-than)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VoteOption</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#less-than\} 
+Less than the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>lessThanOrEqualTo</b></code>](#less-than-or-equal-to)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VoteOption</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#less-than-or-equal-to\} 
+Less than or equal to the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>greaterThan</b></code>](#greater-than)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VoteOption</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#greater-than\} 
+Greater than the specified value.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>VoteOptionFilter.<b>greaterThanOrEqualTo</b></code>](#greater-than-or-equal-to)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>VoteOption</b></code>](/reference/types/enums/vote-option.mdx) <Badge class="badge badge--secondary " text="enum"/> \{#greater-than-or-equal-to\} 
+Greater than or equal to the specified value.
+
+
+
+
+### Member Of
+
+[`ProposalVoteFilter`](/reference/types/inputs/proposal-vote-filter.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/>

@@ -1,0 +1,43 @@
+---
+id: member-condition
+title: MemberCondition
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+A condition to be used against `Member` object types. All fields are tested for equality and combined with a logical ‘and.’
+
+
+```graphql
+input MemberCondition {
+  spaceId: UUID
+  memberSpaceId: UUID
+}
+```
+
+
+### Fields
+
+#### [<code style={{ fontWeight: 'normal' }}>MemberCondition.<b>spaceId</b></code>](#space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#space-id\} 
+Checks for equality with the object’s `spaceId` field.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>MemberCondition.<b>memberSpaceId</b></code>](#member-space-id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary " text="scalar"/> \{#member-space-id\} 
+Checks for equality with the object’s `memberSpaceId` field.
+
+
+
+
+### Member Of
+
+[`members`](/reference/operations/queries/members.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`membersConnection`](/reference/operations/queries/members-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>

@@ -1,0 +1,47 @@
+---
+id: relation
+title: relation
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Read a single relation by its ID. Relations are first-class edges with their own UUID, distinct from the entities they connect.
+
+
+```graphql
+relation(
+  id: UUID!
+): Relation
+```
+
+
+### Arguments
+
+#### [<code style={{ fontWeight: 'normal' }}>relation.<b>id</b></code>](#id)<Bullet />[<code style={{ fontWeight: 'normal' }}><b>UUID!</b></code>](/reference/types/scalars/uuid.mdx) <Badge class="badge badge--secondary badge--non_null" text="non-null"/> <Badge class="badge badge--secondary " text="scalar"/> \{#id\} 
+
+
+
+
+
+### Type
+
+#### [<code style={{ fontWeight: 'normal' }}><b>Relation</b></code>](/reference/types/objects/relation.mdx) <Badge class="badge badge--secondary " text="object"/> 
+A first-class directed edge between two entities. Relations have their own UUID, their own type (a Property entity defining the edge kind), and a fractional-index `position` for ordered collections. Unlike SQL foreign keys, relations are addressable graph entities you can query and traverse independently.
+{/* see-also-injected */}
+:::tip See also
+
+Cookbook recipes that use this:
+
+- [Traverse Relations (Outbound + Backlinks)](/cookbook/traverse-relations)
+
+:::

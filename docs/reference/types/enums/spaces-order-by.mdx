@@ -1,0 +1,88 @@
+---
+id: spaces-order-by
+title: SpacesOrderBy
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Methods to use when ordering `Space`.
+
+
+```graphql
+enum SpacesOrderBy {
+  NATURAL
+  ID_ASC
+  ID_DESC
+  TYPE_ASC
+  TYPE_DESC
+  ADDRESS_ASC
+  ADDRESS_DESC
+  TOPIC_ID_ASC
+  TOPIC_ID_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+```
+
+
+### Values
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>NATURAL</b></code>](#natural) \{#natural\} 
+No explicit ordering; results return in the database's natural order. Avoid for paginated queries — use a deterministic order instead.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>ID&#x005F;ASC</b></code>](#id-asc) \{#id-asc\} 
+Order results by id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>ID&#x005F;DESC</b></code>](#id-desc) \{#id-desc\} 
+Order results by id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>TYPE&#x005F;ASC</b></code>](#type-asc) \{#type-asc\} 
+Order results by type ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>TYPE&#x005F;DESC</b></code>](#type-desc) \{#type-desc\} 
+Order results by type descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>ADDRESS&#x005F;ASC</b></code>](#address-asc) \{#address-asc\} 
+Order results by address ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>ADDRESS&#x005F;DESC</b></code>](#address-desc) \{#address-desc\} 
+Order results by address descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>TOPIC&#x005F;ID&#x005F;ASC</b></code>](#topic-id-asc) \{#topic-id-asc\} 
+Order results by topic id ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>TOPIC&#x005F;ID&#x005F;DESC</b></code>](#topic-id-desc) \{#topic-id-desc\} 
+Order results by topic id descending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;ASC</b></code>](#primary-key-asc) \{#primary-key-asc\} 
+Order results by primary key ascending.
+
+
+#### [<code style={{ fontWeight: 'normal' }}>SpacesOrderBy.<b>PRIMARY&#x005F;KEY&#x005F;DESC</b></code>](#primary-key-desc) \{#primary-key-desc\} 
+Order results by primary key descending.
+
+
+
+
+### Member Of
+
+[`spaces`](/reference/operations/queries/spaces.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`spacesConnection`](/reference/operations/queries/spaces-connection.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
